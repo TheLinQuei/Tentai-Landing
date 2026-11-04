@@ -102,18 +102,6 @@ body.cta-on { padding-bottom: 0; }
 .of-tried :is(input, select, textarea):invalid { border-color: #d47676; }
 .of-tried .of-confirm input:invalid + span { color: #e8a0a0; }
 
-.of-hint { grid-column: 1 / -1; font-size: 0.82rem; color: var(--text-caption); }
-.of-link {
-    padding: 0;
-    font: inherit;
-    color: var(--gold-bright);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-
 /* ── 4 · Items ────────────────────────────────────────────────────────── */
 .of-sechead { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.8rem 1.5rem; flex-wrap: wrap; }
 .of-plref { flex-direction: row; align-items: center; gap: 0.7rem; }

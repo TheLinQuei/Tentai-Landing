@@ -19,8 +19,9 @@
 // have to redo everything"). The buyer picks a country; every country-specific
 // word on the page is a <span data-m="key"> filled from MARKETS below. A new
 // market with its own paperwork words is one entry there; any other country
-// already works with GENERIC's words and its own name. /order?country=ZM opens
-// with a country chosen, for links sent to one market's buyers.
+// already works with GENERIC's words and its own name; the US has its own
+// entry for buyers at home. /order?country=ZM opens with a country chosen,
+// for links sent to one market's buyers.
 (() => {
     const script = document.currentScript;
     if (!script) return;
@@ -36,16 +37,28 @@
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     // ── Markets ──
-    // The words a country's paperwork uses. `place` is the country's name and
-    // is never set here. The *Short keys label the order text the owner gets.
+    // The words a country's paperwork uses, one per <span data-m="key">. A
+    // function gets (place, market); `place` is the country's name ("the
+    // United Kingdom") and is never set here. The *Short keys label the order
+    // text the owner gets. `domestic` hides the .of-export forwarder boxes.
     const GENERIC = {
+        domestic: false,
+        docs: 'your invoice, the shipping label and the US export papers',
         records: 'company registration and tax records',
+        companyWhy: 'The invoice is made out to this company, and the US export filing names it as the buyer.',
         taxId: 'Tax ID / VAT no.', taxShort: 'Tax ID',
         regNo: 'Company registration no.', regShort: 'Reg. no.',
         address: 'Physical address (street, area)',
         region: 'Province / state / region',
+        postal: 'Postal code',
         dial: 'country code',
+        shipWhy: 'We deliver to your forwarder in the US. You pay the forwarder for freight.',
+        receiver: place => `Who collects in ${place}, if not you (name, phone)`,
         vat: place => `import taxes and duty in ${place}`,
+        term2: (place, m) => `Prices are for delivery to our forwarder in the US. Freight, the forwarder’s insurance (optional), and ${m.vat(place)} are ours to pay, to the forwarder or at clearance.`,
+        risk: 'Once our forwarder receives the goods, they are ours and at our risk.',
+        riskRest: 'From then on, Tentai Technology is not responsible for loss, damage, delay or customs holds; any claim is made with the forwarder or its insurer.',
+        ours: 'From us: our invoice and the US export papers always show the real price you paid.',
         forwarder: '',
     };
     const MARKETS = {
@@ -61,6 +74,28 @@
             vat: () => 'Zambian VAT and duty',
             forwarder: 'Zam Express',
         },
+        // Buyers inside the US (owner, 2026-11-04: "why wouldn't Americans be
+        // able to use the form"). No export: delivery to their own address,
+        // sales tax instead of import taxes, risk passing on delivery. Terms
+        // 2 and 3 here are new wording for the owner to approve.
+        US: {
+            domestic: true,
+            docs: 'your invoice and the shipping label',
+            records: 'state business registration and IRS records',
+            companyWhy: 'The invoice is made out to this company.',
+            taxId: 'EIN (federal tax ID)', taxShort: 'EIN',
+            regNo: 'Sales tax permit / resale certificate no.', regShort: 'Resale cert. no.',
+            address: 'Street address',
+            region: 'State',
+            postal: 'ZIP code',
+            dial: '+1',
+            shipWhy: 'We ship to your address in the US.',
+            receiver: () => 'Ship somewhere else? (name, address, phone)',
+            term2: () => 'Prices include delivery to our address in the US. Any sales tax that applies is shown on the invoice, and we pay it unless we give Tentai Technology a valid resale or exemption certificate.',
+            risk: 'Once the goods are delivered to us, they are ours and at our risk.',
+            riskRest: 'From then on, Tentai Technology is not responsible for loss, damage or delay.',
+            ours: 'From us: our invoice always shows the real price you paid.',
+        },
     };
     const market = code => ({ ...GENERIC, ...(MARKETS[code] || {}) });
 
@@ -73,14 +108,13 @@
         'ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM ' +
         'PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG ' +
         'TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW').split(' ');
-    // Never offered: the US itself (an export form; the hint under Country
-    // sends US buyers to the quote form), and destinations under broad US
-    // sanctions or export bans on this kind of goods. The owner decides this
-    // list; every order is still screened before it ships.
-    const NOT_OFFERED = new Set(['US', 'CU', 'IR', 'KP', 'SY', 'RU', 'BY']);
+    // Never offered: destinations under broad US sanctions or export bans on
+    // this kind of goods. The owner decides this list; every order is still
+    // screened before it ships.
+    const NOT_OFFERED = new Set(['CU', 'IR', 'KP', 'SY', 'RU', 'BY']);
     const NAME_FIX = { CD: 'Congo (DRC)', CG: 'Congo (Republic)', HK: 'Hong Kong', MO: 'Macao' };
     // Said with "the": "resell in the United Kingdom".
-    const WITH_THE = new Set(['AE', 'AX', 'BS', 'CC', 'CF', 'CK', 'DO', 'FK', 'FO', 'GB', 'GM', 'KM', 'KY', 'MH', 'MP', 'MV', 'NL', 'PH', 'SB', 'TC', 'VG', 'VI']);
+    const WITH_THE = new Set(['AE', 'AX', 'BS', 'CC', 'CF', 'CK', 'DO', 'FK', 'FO', 'GB', 'GM', 'KM', 'KY', 'MH', 'MP', 'MV', 'NL', 'PH', 'SB', 'TC', 'US', 'VG', 'VI']);
     let regionNames = null;
     try { regionNames = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (_) { /* codes shown instead */ }
     const countryName = code => NAME_FIX[code] || regionNames?.of(code) || code;
@@ -113,6 +147,7 @@
 
     const words = [...document.querySelectorAll('[data-m]')];
     words.forEach(s => { s.dataset.unset = s.textContent; });
+    const exportOnly = [...form.querySelectorAll('.of-export')];
     let lastForwarder = '';
     const applyMarket = () => {
         const code = countrySel.value;
@@ -120,16 +155,22 @@
         const place = code ? placeName(code) : '';
         words.forEach(s => {
             const key = s.dataset.m;
-            s.textContent = !code ? s.dataset.unset
-                : key === 'place' ? place
-                : key === 'vat' ? m.vat(place)
-                : m[key];
+            const v = key === 'place' ? place : m[key];
+            s.textContent = !code ? s.dataset.unset : typeof v === 'function' ? v(place, m) : v;
         });
         form.elements.phone.placeholder = code && m.dial.startsWith('+') ? m.dial : '+';
+        // Forwarder boxes: off for a buyer in the US. Disabled boxes are not
+        // required and are left out of the order.
+        exportOnly.forEach(el => {
+            el.hidden = m.domestic;
+            el.querySelectorAll('input, select').forEach(c => { c.disabled = m.domestic; });
+        });
         // A market's usual forwarder, unless the buyer typed their own.
         const fwd = form.elements.forwarder;
-        if (!fwd.value.trim() || fwd.value === lastForwarder) fwd.value = code ? m.forwarder : '';
-        lastForwarder = code ? m.forwarder : '';
+        if (!m.domestic) {
+            if (!fwd.value.trim() || fwd.value === lastForwarder) fwd.value = code ? m.forwarder : '';
+            lastForwarder = code ? m.forwarder : '';
+        }
     };
     countrySel.addEventListener('change', applyMarket);
     applyMarket();
@@ -187,10 +228,14 @@
         add('Phone/WhatsApp', val('phone'));
 
         L.push('', '3 SHIPPING');
-        add('Forwarder', val('forwarder'));
-        add('Air or sea', val('mode'));
-        add('Name/account at forwarder', val('forwarder_ref'));
-        add(`Collects in ${code ? placeName(code) : 'their country'}`, val('receiver'));
+        if (m.domestic) {
+            add('Ship to', val('receiver') || 'the address above');
+        } else {
+            add('Forwarder', val('forwarder'));
+            add('Air or sea', val('mode'));
+            add('Name/account at forwarder', val('forwarder_ref'));
+            add(`Collects in ${code ? placeName(code) : 'their country'}`, val('receiver'));
+        }
 
         L.push('', '4 ITEMS (item | storage/colour | new/refurb | qty | list price)');
         filledRows().forEach((v, i) => {
