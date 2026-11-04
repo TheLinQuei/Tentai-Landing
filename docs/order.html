@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Hardware Order Form — Tentai Technology</title>
+    <meta name="description" content="Place a hardware order with Tentai Technology. We use this form to make your invoice, the shipping label and the US export papers.">
+    <link rel="canonical" href="https://tentaitech.com/order.html">
+
+    <!-- IP / Copyright / AI training opt-out -->
+    <meta name="author" content="Shykem (Tentai Technology)">
+    <meta name="copyright" content="© 2026 Tentai Technology. All rights reserved.">
+    <meta name="rights" content="https://tentaitech.com/license.html">
+    <meta name="robots" content="noai, noimageai, noml">
+    <meta name="tdm-reservation" content="1">
+    <meta name="tdm-policy" content="https://tentaitech.com/license.html">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Hardware Order Form — Tentai Technology">
+    <meta property="og:description" content="Fill this in to place a hardware order. Before you pay, we reply with a firm price and a delivery date.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tentaitech.com/order.html">
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#B8963F">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='50%25' cy='35%25' r='65%25'><stop offset='0%25' stop-color='%23D4B876'/><stop offset='60%25' stop-color='%23D4B876'/><stop offset='100%25' stop-color='%23B8963F'/></radialGradient></defs><circle cx='32' cy='32' r='28' fill='url(%23g)' opacity='0.9'/><circle cx='32' cy='32' r='18' fill='url(%23g)'/></svg>">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Analytics Configuration -->
+    <script>
+        window.ANALYTICS_TOKEN = '973c49d3079048ac8a2b322fbd266bab';
+    </script>
+    <script src="/landing/analytics.js" defer></script>
+
+    <link rel="stylesheet" href="/landing/landing.css?v=20260806about">
+    <link rel="stylesheet" href="/landing/order.css?v=20261104order">
+</head>
+<body>
+
+    <!-- Added 2026-11-04: the online copy of the hardware order form. Every
+         field, label, section and confirmation mirrors the PDF's source,
+         Tentai Business\Clients\Zambia Hardware\_workshop\make_orderform.cjs;
+         change both together. The order is sent as one structured lead to
+         vi-api's POST /frontdesk/lead (no vi-api change): see
+         /landing/order-form.js for what the owner receives. -->
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="/" class="brand">
+                <div class="logo">
+                    <svg viewBox="0 0 64 64" width="40" height="40">
+                        <defs>
+                            <radialGradient id="logoGrad" cx="50%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#D4B876"/>
+                                <stop offset="60%" stop-color="#D4B876"/>
+                                <stop offset="100%" stop-color="#B8963F"/>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="32" cy="32" r="28" fill="url(#logoGrad)" opacity="0.9"/>
+                        <circle cx="32" cy="32" r="18" fill="url(#logoGrad)"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">Tentai Technology</span>
+                    <span class="brand-tagline">AI &middot; Software &middot; Hardware</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="/#services">Services</a>
+                <a href="/hardware">Hardware</a>
+                <a href="/beta">Make your AI</a>
+                <a href="/about">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page header -->
+    <header class="of-header">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 0;">
+                <span class="section-badge">Hardware orders</span>
+                <h1 class="section-title" style="margin-top: 1.25rem;">Order Form</h1>
+                <p class="section-subtitle">Fill this in to place an order. We use it to make <strong>your invoice, the shipping label and the US export papers</strong>, so please write your company details exactly as they appear on your PACRA and ZRA records.</p>
+                <p class="of-legend"><span class="of-star" aria-hidden="true">&#9733;</span> = needed before we can invoice.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="section of-main">
+        <div class="container of-container">
+            <form id="orderForm" class="of-form" novalidate autocomplete="on">
+
+                <!-- 1 · Your company -->
+                <section class="of-sec" aria-labelledby="of-h1">
+                    <h2 id="of-h1"><span class="of-n">1 &middot;</span> Your company</h2>
+                    <p class="of-why">The invoice is made out to this company, and the US export filing names it as the buyer.</p>
+                    <div class="of-grid">
+                        <div class="of-field of-s3">
+                            <label for="of-company_name">Registered company name <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                            <input id="of-company_name" name="company_name" type="text" required maxlength="160" autocomplete="organization">
+                        </div>
+                        <div class="of-field of-s3">
+                            <label for="of-trading_name">Trading name (if different)</label>
+                            <input id="of-trading_name" name="trading_name" type="text" maxlength="160" autocomplete="off">
+                        </div>
+                        <div class="of-field of-s2 of-half">
+                            <label for="of-tpin">TPIN (ZRA) <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                            <input id="of-tpin" name="tpin" type="text" required maxlength="20" inputmode="numeric" autocomplete="off">
+                        </div>
+                        <div class="of-field of-s2 of-half">
+                            <label for="of-pacra_no">PACRA registration no.</label>
+                            <input id="of-pacra_no" name="pacra_no" type="text" maxlength="30" autocomplete="off">
+                        </div>
+                        <div class="of-field of-s2">
+                            <label for="of-director">Owner or director (full name) <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                            <input id="of-director" name="director" type="text" required maxlength="120" autocomplete="off">
+                        </div>
+                        <div class="of-field of-s3">
+                            <label for="of-address">Physical address (plot, street, area) <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                            <input id="of-address" name="address" type="text" required maxlength="200" autocomplete="street-address">
+                        </div>
+                        <div class="of-field of-s1 of-half">
+                            <label for="of-city">City / town <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                            <input id="of-city" name="city" type="text" required maxlength="80" autocomplete="address-level2">
+                        </div>
+                        <div class="of-field of-s1 of-half">
+                            <label for="of-province">Province</label>
+                            <input id="of-province" name="province" type="text" maxlength="80" autocomplete="address-level1">
+                        </div>
+                        <div class="of-field of-s1 of-half">
+                            <label for="of-postal_code">Postal code</label>
+                            <input id="of-postal_code" name="postal_code" type="text" maxlength="20" autocomplete="postal-code">
+                        </div>
+                    </div>
+                </section>
+
+                <div class="of-row2">
+                    <!-- 2 · Contact -->
+                    <section class="of-sec" aria-labelledby="of-h2">
+                        <h2 id="of-h2"><span class="of-n">2 &middot;</span> Contact</h2>
+                        <p class="of-why">Who we deal with. The invoice is emailed here.</p>
+                        <div class="of-grid">
+                            <div class="of-field of-s3">
+                                <label for="of-contact_name">Contact person <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                                <input id="of-contact_name" name="contact_name" type="text" required maxlength="120" autocomplete="name">
+                            </div>
+                            <div class="of-field of-s3">
+                                <label for="of-contact_role">Position</label>
+                                <input id="of-contact_role" name="contact_role" type="text" maxlength="80" autocomplete="organization-title">
+                            </div>
+                            <div class="of-field of-s6">
+                                <label for="of-email">Email (for the invoice) <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                                <input id="of-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email">
+                            </div>
+                            <div class="of-field of-s6">
+                                <label for="of-phone">Phone / WhatsApp (with +260) <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                                <input id="of-phone" name="phone" type="tel" required maxlength="40" autocomplete="tel" placeholder="+260">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 3 · Shipping -->
+                    <section class="of-sec" aria-labelledby="of-h3">
+                        <h2 id="of-h3"><span class="of-n">3 &middot;</span> Shipping</h2>
+                        <p class="of-why">We deliver to your forwarder in the US. You pay the forwarder for freight.</p>
+                        <div class="of-grid">
+                            <div class="of-field of-s4">
+                                <label for="of-forwarder">Forwarder in the US <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                                <input id="of-forwarder" name="forwarder" type="text" required maxlength="120" value="Zam Express" autocomplete="off">
+                            </div>
+                            <div class="of-field of-s2">
+                                <label for="of-mode">Air or sea <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                                <select id="of-mode" name="mode" required>
+                                    <option value="">Choose&hellip;</option>
+                                    <option>Air</option>
+                                    <option>Sea</option>
+                                </select>
+                            </div>
+                            <div class="of-field of-s6">
+                                <label for="of-forwarder_ref">Your name or account no. at the forwarder</label>
+                                <input id="of-forwarder_ref" name="forwarder_ref" type="text" maxlength="120" autocomplete="off">
+                            </div>
+                            <div class="of-field of-s6">
+                                <label for="of-receiver">Who collects in Zambia, if not you (name, phone)</label>
+                                <input id="of-receiver" name="receiver" type="text" maxlength="160" autocomplete="off">
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 4 · What you're ordering -->
+                <section class="of-sec" aria-labelledby="of-h4">
+                    <div class="of-sechead">
+                        <h2 id="of-h4"><span class="of-n">4 &middot;</span> What you&rsquo;re ordering <span class="of-star" aria-hidden="true">&#9733;</span></h2>
+                        <div class="of-field of-plref">
+                            <label for="of-price_list">Price list no.</label>
+                            <input id="of-price_list" name="price_list" type="text" maxlength="30" placeholder="TT-Q-2026-" autocomplete="off">
+                        </div>
+                    </div>
+                    <p class="of-why">Use the names on our price list. Before you pay, we reply with a firm price and a delivery date.</p>
+                    <div class="of-thead" aria-hidden="true">
+                        <span></span><span>Item (as on the price list)</span><span>Storage / colour</span><span>New or refurb</span><span>Qty</span><span>List price (USD)</span>
+                    </div>
+                    <div id="of-items">
+                        <!-- 8 rows, as on the PDF. Rows 4-8 open with "Add another item". -->
+                        <div class="of-trow" data-row="1">
+                            <span class="of-num" aria-hidden="true">1</span>
+                            <div class="of-cell of-c-item"><label for="of-item_1">Item 1 (as on the price list)</label><input id="of-item_1" name="item_1" type="text" maxlength="120" autocomplete="off"></div>
+                            <div class="of-cell of-c-opt"><label for="of-options_1">Storage / colour</label><input id="of-options_1" name="options_1" type="text" maxlength="80" autocomplete="off"></div>
+                            <div class="of-cell of-c-cond"><label for="of-cond_1">New or refurb</label><select id="of-cond_1" name="cond_1"><option value=""></option><option>New</option><option value="Refurbished">Refurb</option></select></div>
+                            <div class="of-cell of-c-qty"><label for="of-qty_1">Qty</label><input id="of-qty_1" name="qty_1" type="number" min="1" max="9999" step="1" inputmode="numeric"></div>
+                            <div class="of-cell of-c-price"><label for="of-price_1">List price (USD)</label><input id="of-price_1" name="price_1" type="text" maxlength="12" inputmode="decimal" autocomplete="off"></div>
+                        </div>
+                        <div class="of-trow" data-row="2">
+                            <span class="of-num" aria-hidden="true">2</span>
+                            <div class="of-cell of-c-item"><label for="of-item_2">Item 2 (as on the price list)</label><input id="of-item_2" name="item_2" type="text" maxlength="120" autocomplete="off"></div>
+                            <div class="of-cell of-c-opt"><label for="of-options_2">Storage / colour</label><input id="of-options_2" name="options_2" type="text" maxlength="80" autocomplete="off"></div>
+                            <div class="of-cell of-c-cond"><label for="of-cond_2">New or refurb</label><select id="of-cond_2" name="cond_2"><option value=""></option><option>New</option><option value="Refurbished">Refurb</option></select></div>
+                            <div class="of-cell of-c-qty"><label for="of-qty_2">Qty</label><input id="of-qty_2" name="qty_2" type="number" min="1" max="9999" step="1" inputmode="numeric"></div>
+                            <div class="of-cell of-c-price"><label for="of-price_2">List price (USD)</label><input id="of-price_2" name="price_2" type="text" maxlength="12" inputmode="decimal" autocomplete="off"></div>
+                        </div>
+                        <div class="of-trow" data-row="3">
+                            <span class="of-num" aria-hidden="true">3</span>
+                            <div class="of-cell of-c-item"><label for="of-item_3">Item 3 (as on the price list)</label><input id="of-item_3" name="item_3" type="text" maxlength="120" autocomplete="off"></div>
+                            <div class="of-cell of-c-opt"><label for="of-options_3">Storage / colour</label><input id="of-options_3" name="options_3" type="text" maxlength="80" autocomplete="off"></div>
+                            <div class="of-cell of-c-cond"><label for="of-cond_3">New or refurb</label><select id="of-cond_3" name="cond_3"><option value=""></option><option>New</option><option value="Refurbished">Refurb</option></select></div>
+                            <div class="of-cell of-c-qty"><label for="of-qty_3">Qty</label><input id="of-qty_3" name="qty_3" type="number" min="1" max="9999" step="1" inputmode="numeric"></div>
+                            <div class="of-cell of-c-price"><label for="of-price_3">List price (USD)</label><input id="of-price_3" name="price_3" type="text" maxlength="12" inputmode="decimal" autocomplete="off"></div>
+                        </div>
+                        <div class="of-trow" data-row="4" hidden>
+                            <span class="of-num" aria-hidden="true">4</span>
+                            <div class="of-cell of-c-item"><label for="of-item_4">Item 4 (as on the price list)</label><input id="of-item_4" name="item_4" type="text" maxlength="120" autocomplete="off"></div>
+                            <div class="of-cell of-c-opt"><label for="of-options_4">Storage / colour</label><input id="of-options_4" name="options_4" type="text" maxlength="80" autocomplete="off"></div>
+                            <div class="of-cell of-c-cond"><label for="of-cond_4">New or refurb</label><select id="of-cond_4" name="cond_4"><option value=""></option><option>New</option><option value="Refurbished">Refurb</option></select></div>
+                            <div class="of-cell of-c-qty"><label for="of-qty_4">Qty</label><input id="of-qty_4" name="qty_4" type="number" min="1" max="9999" step="1" inputmode="numeric"></div>
+                            <div class="of-cell of-c-price"><label for="of-price_4">List price (USD)</label><input id="of-price_4" name="price_4" type="text" maxlength="12" inputmode="decimal" autocomplete="off"></div>
+                        </div>
+                        <div class="of-trow" data-row="5" hidden>
+                            <span class="of-num" aria-hidden="true">5</span>
+                            <div class="of-cell of-c-item"><label for="of-item_5">Item 5 (as on the price list)</label><input id="of-item_5" name="item_5" type="text" maxlength="120" autocomplete="off"></div>
+                            <div class="of-cell of-c-opt"><label for="of-options_5">Storage / colour</label><input id="of-options_5" name="options_5" type="text" maxlength="80" autocomplete="off"></div>
+                            <div class="of-cell of-c-cond"><label for="of-cond_5">New or refurb</label><select id="of-cond_5" name="cond_5"><option value=""></option><option>New</option><option value="Refurbished">Refurb</option></select></div>
+                            <div class="of-cell of-c-qty"><label for="of-qty_5">Qty</label><input id="of-qty_5" name="qty_5" type="number" min="1" max="9999" step="1" inputmode="numeric"></div>
+                            <div class="of-cell of-c-price"><label for="of-price_5">List price (USD)</label><input id="of-price_5" name="price_5" type="text" maxlength="12" inputmode="decimal" autocomplete="off"></div>
+                        </div>
+                        <div class="of-trow" data-row="6" hidden>
+                            <span class="of-num" aria-hidden="true">6</span>
+                            <div class="of-cell of-c-item"><label for="of-item_6">Item 6 (as on the price list)</label><input id="of-item_6" name="item_6" type="text" maxlength="120" autocomplete="off"></div>
+                            <div class="of-cell of-c-opt"><label for="of-options_6">Storage / colour</label><input id="of-options_6" name="options_6" type="text" maxlength="80" autocomplete="off"></div>
+                            <div class="of-cell of-c-cond"><label for="of-cond_6">New or refurb</label><select id="of-cond_6" name="cond_6"><option value=""></option><option>New</option><option value="Refurbished">Refurb</option></select></div>
+                            <div class="of-cell of-c-qty"><label for="of-qty_6">Qty</label><input id="of-qty_6" name="qty_6" type="number" min="1" max="9999" step="1" inputmode="numeric"></div>
+                            <div class="of-cell of-c-price"><label for="of-price_6">List price (USD)</label><input id="of-price_6" name="price_6" type="text" maxlength="12" inputmode="decimal" autocomplete="off"></div>
+                        </div>
+                        <div class="of-trow" data-row="7" hidden>
+                            <span class="of-num" aria-hidden="true">7</span>
+                            <div class="of-cell of-c-item"><label for="of-item_7">Item 7 (as on the price list)</label><input id="of-item_7" name="item_7" type="text" maxlength="120" autocomplete="off"></div>
+                            <div class="of-cell of-c-opt"><label for="of-options_7">Storage / colour</label><input id="of-options_7" name="options_7" type="text" maxlength="80" autocomplete="off"></div>
+                            <div class="of-cell of-c-cond"><label for="of-cond_7">New or refurb</label><select id="of-cond_7" name="cond_7"><option value=""></option><option>New</option><option value="Refurbished">Refurb</option></select></div>
+                            <div class="of-cell of-c-qty"><label for="of-qty_7">Qty</label><input id="of-qty_7" name="qty_7" type="number" min="1" max="9999" step="1" inputmode="numeric"></div>
+                            <div class="of-cell of-c-price"><label for="of-price_7">List price (USD)</label><input id="of-price_7" name="price_7" type="text" maxlength="12" inputmode="decimal" autocomplete="off"></div>
+                        </div>
+                        <div class="of-trow" data-row="8" hidden>
+                            <span class="of-num" aria-hidden="true">8</span>
+                            <div class="of-cell of-c-item"><label for="of-item_8">Item 8 (as on the price list)</label><input id="of-item_8" name="item_8" type="text" maxlength="120" autocomplete="off"></div>
+                            <div class="of-cell of-c-opt"><label for="of-options_8">Storage / colour</label><input id="of-options_8" name="options_8" type="text" maxlength="80" autocomplete="off"></div>
+                            <div class="of-cell of-c-cond"><label for="of-cond_8">New or refurb</label><select id="of-cond_8" name="cond_8"><option value=""></option><option>New</option><option value="Refurbished">Refurb</option></select></div>
+                            <div class="of-cell of-c-qty"><label for="of-qty_8">Qty</label><input id="of-qty_8" name="qty_8" type="number" min="1" max="9999" step="1" inputmode="numeric"></div>
+                            <div class="of-cell of-c-price"><label for="of-price_8">List price (USD)</label><input id="of-price_8" name="price_8" type="text" maxlength="12" inputmode="decimal" autocomplete="off"></div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-small of-add" id="of-add">+ Add another item</button>
+                </section>
+
+                <div class="of-row2">
+                    <!-- 5 · Payment -->
+                    <section class="of-sec" aria-labelledby="of-h5">
+                        <h2 id="of-h5"><span class="of-n">5 &middot;</span> Payment</h2>
+                        <p class="of-why">Payment is in full, in US dollars, before we buy.</p>
+                        <div class="of-grid">
+                            <div class="of-field of-s6">
+                                <label for="of-payer">Who is paying (name on the card or bank account) <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                                <input id="of-payer" name="payer" type="text" required maxlength="160" autocomplete="off">
+                            </div>
+                            <div class="of-field of-s6">
+                                <label for="of-pay_method">Card (invoice link) or bank transfer <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                                <select id="of-pay_method" name="pay_method" required>
+                                    <option value="">Choose&hellip;</option>
+                                    <option>Bank transfer</option>
+                                    <option>Card (invoice link)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 6 · Anything else -->
+                    <section class="of-sec" aria-labelledby="of-h6">
+                        <h2 id="of-h6"><span class="of-n">6 &middot;</span> Anything else</h2>
+                        <p class="of-why">Delivery deadline, a second contact, special requests.</p>
+                        <div class="of-grid">
+                            <div class="of-field of-s6">
+                                <label for="of-notes_ml">Notes</label>
+                                <textarea id="of-notes_ml" name="notes_ml" rows="4" maxlength="1500" aria-describedby="of-room"></textarea>
+                                <p class="of-room" id="of-room" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 7 · Please confirm -->
+                <section class="of-sec" aria-labelledby="of-h7">
+                    <h2 id="of-h7"><span class="of-n">7 &middot;</span> Please confirm <span class="of-star" aria-hidden="true">&#9733;</span></h2>
+                    <p class="of-why">By sending this form, we confirm that:</p>
+                    <ol class="of-confirm">
+                        <li><label><input type="checkbox" name="confirm_1" required><span>These goods are for our business to resell in Zambia. We will not send them to a country under US sanctions, or to anyone for military or weapons use.</span></label></li>
+                        <li><label><input type="checkbox" name="confirm_2" required><span>Prices are for delivery to our forwarder in the US. Freight, the forwarder&rsquo;s insurance (optional), and Zambian VAT and duty are ours to pay, to the forwarder or at clearance.</span></label></li>
+                        <li><label><input type="checkbox" name="confirm_3" required><span><strong>Once our forwarder receives the goods, they are ours and at our risk.</strong> From then on, Tentai Technology is not responsible for loss, damage, delay or customs holds; any claim is made with the forwarder or its insurer.</span></label></li>
+                    </ol>
+                    <p class="of-ours">From us: our invoice and the US export papers always show the real price you paid.</p>
+                    <div class="of-grid">
+                        <div class="of-field of-s2">
+                            <label for="of-sign_name">Name <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                            <input id="of-sign_name" name="sign_name" type="text" required maxlength="120" autocomplete="name">
+                        </div>
+                        <div class="of-field of-s1">
+                            <label for="of-sign_role">Position</label>
+                            <input id="of-sign_role" name="sign_role" type="text" maxlength="80" autocomplete="organization-title">
+                        </div>
+                        <div class="of-field of-s2">
+                            <label for="of-signature">Signature (or type your name) <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                            <input id="of-signature" name="signature" type="text" required maxlength="120" autocomplete="off">
+                        </div>
+                        <div class="of-field of-s1">
+                            <label for="of-sign_date">Date <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                            <input id="of-sign_date" name="sign_date" type="date" required>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Honeypot: people never see it; bots fill it and the lead is dropped.
+                     Not named "company": autofill would put the buyer's company in it. -->
+                <div class="of-hp" aria-hidden="true">
+                    <label for="of-hp">Leave this empty</label>
+                    <input id="of-hp" name="tt_hp" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="of-send">
+                    <p class="of-err" id="of-err" role="alert" hidden></p>
+                    <button type="submit" class="btn btn-primary of-submit">Send order</button>
+                    <p class="of-after">Before you pay, we reply with a firm price and a delivery date.</p>
+                    <div class="of-copy" id="of-copy" hidden>
+                        <p>Your order, ready to paste into an email to <a href="mailto:shykem.middleton@tentaitech.com">shykem.middleton@tentaitech.com</a>:</p>
+                        <pre class="of-pre" id="of-copy-text"></pre>
+                        <button type="button" class="btn btn-small" data-copy="of-copy-text">Copy</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="of-done" id="of-done" hidden tabindex="-1">
+                <span class="section-badge">Order received</span>
+                <h2 class="of-done-title">Thank you. Your order is with us.</h2>
+                <p>Before you pay, we reply with a firm price and a delivery date. The invoice goes to <strong id="of-done-email"></strong>.</p>
+                <p class="of-done-sub">Your copy of what you sent:</p>
+                <pre class="of-pre" id="of-done-text"></pre>
+                <button type="button" class="btn btn-small" data-copy="of-done-text">Copy</button>
+            </div>
+
+            <p class="of-fine">
+                Tentai Technology LC &middot; a Texas limited company &middot; Black- &amp; Veteran-owned &middot; Independent supplier, not an authorized dealer of the brands listed &middot; Exports screened under US export rules<br>
+                Questions? <a href="mailto:shykem.middleton@tentaitech.com">shykem.middleton@tentaitech.com</a> &middot; <a href="/hardware">tentaitech.com/hardware</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <svg viewBox="0 0 64 64" width="36" height="36">
+                            <defs>
+                                <radialGradient id="footerGrad" cx="50%" cy="35%" r="65%">
+                                    <stop offset="0%" stop-color="#D4B876"/>
+                                    <stop offset="60%" stop-color="#D4B876"/>
+                                    <stop offset="100%" stop-color="#B8963F"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="32" cy="32" r="28" fill="url(#footerGrad)" opacity="0.9"/>
+                            <circle cx="32" cy="32" r="18" fill="url(#footerGrad)"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="footer-brand-name">Tentai Technology</div>
+                        <div class="footer-tagline">AI &middot; Software &middot; Hardware</div>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Explore</h4>
+                        <a href="/#services">Services</a>
+                        <a href="/hardware">Hardware &amp; IT</a>
+                        <a href="/beta">Make your AI</a>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <a href="/about">About</a>
+                        <a href="https://github.com/TheLinQuei">GitHub</a>
+                        <button type="button" data-contact="footer contact">Contact</button>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <a href="/privacy.html">Privacy Policy</a>
+                        <a href="/terms.html">Terms of Use</a>
+                        <a href="/license.html">License &amp; IP</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023-2026 Tentai Technology LC / Shykem Middleton. All rights reserved.</p>
+                <p style="font-size:0.85rem; opacity:0.7; margin-top:0.5rem;">
+                    Tentai Technology, Vi, and Vigil are trademarks of Tentai Technology LC. All software, brand assets, and site content are proprietary. <strong>Not licensed for AI/ML training.</strong> See <a href="/license.html" style="color:#D4B876;">License</a> &middot; <a href="/terms.html" style="color:#D4B876;">Terms</a> &middot; <a href="/privacy.html" style="color:#D4B876;">Privacy</a>.
+                </p>
+                <p class="footer-version">Tentai Technology LC &middot; est. 2023 &middot; v1.0.0 &middot; us-central1</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- No frontdesk-panel.js here: it opens itself after 30 seconds, which
+         would land on top of a buyer half way through the form. -->
+    <script src="/landing/landing.js?v=20260805proof"></script>
+    <script src="/landing/contact-modal.js?v=20261027hardware" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
+    <script src="/landing/order-form.js?v=20261104order" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
+</body>
+</html>

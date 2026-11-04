@@ -1,0 +1,250 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   /order — the hardware order form, online. Layout mirrors the PDF
+   (sections 1-7, a 6-column field grid, 8 item rows); the look is the
+   site's own (landing.css tokens). Gold stays on budget: the ★, the
+   section numbers, the left hairline, and the Send button.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.of-header { padding-top: 10rem; }
+.of-header .section-subtitle strong { color: var(--text-primary); font-weight: 600; }
+.section-header p.of-legend { margin-top: 0.9rem; font-size: 0.92rem; color: var(--text-caption); }
+.of-star { color: var(--gold-bright); }
+
+.of-main { padding: 3rem 0 5rem; }
+.of-container { max-width: 1000px; }
+/* The site's grids set display, which beats the hidden attribute. */
+.of-container [hidden] { display: none !important; }
+
+.of-form { color-scheme: dark; }
+
+/* No chat on this page (order.html loads no frontdesk-panel.js), so the
+   phone quick-action band, whose first button opens that chat, stays off. */
+#viband { display: none !important; }
+body.cta-on { padding-bottom: 0; }
+
+/* ── Sections ─────────────────────────────────────────────────────────── */
+.of-sec {
+    margin-top: 1.25rem;
+    padding: 1.4rem 1.5rem 1.5rem;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--line-gold-strong);
+    border-radius: var(--radius-card);
+}
+.of-sec h2 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+.of-n {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: var(--gold-bright);
+    vertical-align: 0.15em;
+}
+.of-why { margin: 0.3rem 0 1.1rem; font-size: 0.88rem; font-style: italic; color: var(--text-caption); }
+
+.of-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.25rem; }
+
+/* ── Field grid: 6 columns, as on the PDF ─────────────────────────────── */
+.of-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.9rem; }
+.of-s1 { grid-column: span 1; }
+.of-s2 { grid-column: span 2; }
+.of-s3 { grid-column: span 3; }
+.of-s4 { grid-column: span 4; }
+.of-s6 { grid-column: span 6; }
+.of-field { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+
+.of-field label, .of-cell label, .of-thead span {
+    margin-bottom: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    line-height: 1.35;
+    text-transform: uppercase;
+    color: var(--text-body);
+}
+
+/* 16px text so phones do not zoom in on focus. */
+.of-form :is(input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"], select, textarea) {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.7rem 0.8rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-primary);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(212, 184, 118, 0.3);
+    border-radius: 6px;
+    scroll-margin-top: 120px;
+    transition: border-color 160ms var(--ease-lux), box-shadow 160ms var(--ease-lux);
+}
+.of-form textarea { resize: vertical; line-height: 1.5; }
+.of-form select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 2.2rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D4B876' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+}
+.of-form select option { background: #16120D; color: #f4efe3; }
+.of-form ::placeholder { color: var(--text-faint); }
+.of-form :is(input, select, textarea):focus-visible {
+    outline: none;
+    border-color: var(--gold-bright);
+    box-shadow: 0 0 0 3px rgba(212, 184, 118, 0.16);
+}
+/* Red only after a first try at sending. */
+.of-tried :is(input, select, textarea):invalid { border-color: #d47676; }
+.of-tried .of-confirm input:invalid + span { color: #e8a0a0; }
+
+/* ── 4 · Items ────────────────────────────────────────────────────────── */
+.of-sechead { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.8rem 1.5rem; flex-wrap: wrap; }
+.of-plref { flex-direction: row; align-items: center; gap: 0.7rem; }
+.of-plref label { margin: 0; white-space: nowrap; }
+.of-plref input { width: 180px !important; }
+
+.of-thead, .of-trow {
+    display: grid;
+    grid-template-columns: 1.3rem minmax(0, 2.2fr) minmax(0, 2fr) minmax(0, 1.15fr) minmax(0, 0.6fr) minmax(0, 0.9fr);
+    gap: 0.6rem;
+    align-items: center;
+}
+.of-thead span { margin: 0; }
+.of-trow { margin-top: 0.55rem; }
+.of-num { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-faint); text-align: right; }
+/* Each cell keeps a real label for screen readers; it shows on phones,
+   where the column heads are gone. */
+.of-cell { min-width: 0; }
+.of-cell label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+.of-add { margin-top: 1rem; }
+
+/* ── 6 · Notes counter ────────────────────────────────────────────────── */
+.of-room { margin-top: 0.45rem; font-size: 0.78rem; color: var(--text-faint); }
+.of-room.over { color: #e8a0a0; }
+
+/* ── 7 · Confirmations ────────────────────────────────────────────────── */
+.of-confirm { list-style: none; counter-reset: term; display: flex; flex-direction: column; gap: 0.8rem; margin: 0 0 1rem; }
+.of-confirm label { display: flex; align-items: flex-start; gap: 0.8rem; cursor: pointer; font-size: 0.95rem; line-height: 1.55; color: var(--text-lede); }
+.of-confirm input {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    accent-color: var(--gold);
+    scroll-margin-top: 120px;
+}
+.of-confirm span::before {
+    counter-increment: term;
+    content: counter(term) ". ";
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: var(--gold-bright);
+}
+.of-confirm strong { color: var(--text-primary); font-weight: 600; }
+.of-ours { margin-bottom: 1.1rem; font-size: 0.85rem; color: var(--text-caption); }
+
+/* Honeypot */
+.of-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+
+/* ── Send ─────────────────────────────────────────────────────────────── */
+.of-send { margin-top: 2.2rem; text-align: center; }
+.of-submit { min-width: 240px; padding: 1rem 2.2rem; font-size: 1rem; }
+.of-submit:disabled { opacity: 0.55; cursor: default; }
+.of-after { margin-top: 0.8rem; font-size: 0.9rem; color: var(--text-caption); }
+.of-err {
+    margin: 0 auto 1.1rem;
+    max-width: 640px;
+    padding: 0.8rem 1rem;
+    font-size: 0.92rem;
+    text-align: left;
+    color: #e8a0a0;
+    background: rgba(212, 118, 118, 0.08);
+    border: 1px solid rgba(212, 118, 118, 0.35);
+    border-radius: 6px;
+}
+.of-copy { margin: 1.6rem auto 0; max-width: 760px; text-align: left; font-size: 0.9rem; color: var(--text-lede); }
+.of-copy a, .of-fine a { color: var(--gold-bright); }
+.of-pre {
+    margin: 0.6rem 0 0.8rem;
+    max-height: 440px;
+    overflow: auto;
+    padding: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: var(--text-lede);
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+/* ── Sent ─────────────────────────────────────────────────────────────── */
+.of-done {
+    margin-top: 1.25rem;
+    padding: 2rem 1.6rem;
+    background: var(--bg-card);
+    border: 1px solid var(--line-gold);
+    border-radius: var(--radius-card);
+    outline: none;
+    scroll-margin-top: 110px;
+}
+.of-done-title { margin: 0.8rem 0 0.6rem; font-family: var(--font-display); font-size: 1.8rem; font-weight: 500; line-height: 1.2; color: var(--text-primary); }
+.of-done p { color: var(--text-lede); }
+.of-done strong { color: var(--text-primary); overflow-wrap: anywhere; }
+.of-done-sub { margin-top: 1.2rem; font-size: 0.9rem; }
+
+.of-fine { margin-top: 2.5rem; text-align: center; font-size: 0.78rem; line-height: 1.7; color: var(--text-faint); }
+
+/* ── Narrower screens ─────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .of-row2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+    .of-header { padding-top: 7.5rem; }
+    .of-main { padding: 2rem 0 4rem; }
+    .of-container { padding: 0 1rem; }
+    .of-sec { padding: 1.15rem 1rem 1.25rem; }
+
+    /* Two columns: short fields pair up, the rest run full width. */
+    .of-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem 0.7rem; }
+    .of-grid > .of-field { grid-column: span 2; }
+    .of-grid > .of-field.of-half { grid-column: span 1; }
+    #of-sign_date { min-width: 0; }
+
+    .of-plref { flex: 1 1 100%; }
+    .of-plref input { width: auto !important; flex: 1; min-width: 0; }
+
+    /* Item rows become cards. */
+    .of-thead, .of-num { display: none; }
+    .of-trow {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1fr);
+        align-items: end;
+        gap: 0.7rem 0.6rem;
+        margin-top: 0.9rem;
+        padding-top: 0.9rem;
+        border-top: 1px solid var(--line);
+    }
+    .of-trow:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .of-c-item, .of-c-opt { grid-column: span 3; }
+    .of-cell { display: flex; flex-direction: column; justify-content: flex-end; }
+    .of-cell label { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+
+    .of-add { width: 100%; }
+    .of-submit { width: 100%; }
+    .of-done { padding: 1.5rem 1.1rem; }
+}
