@@ -39,16 +39,21 @@
     <script src="/landing/analytics.js" defer></script>
 
     <link rel="stylesheet" href="/landing/landing.css?v=20260806about">
-    <link rel="stylesheet" href="/landing/order.css?v=20261104order">
+    <link rel="stylesheet" href="/landing/order.css?v=20261104intl">
 </head>
 <body>
 
     <!-- Added 2026-11-04: the online copy of the hardware order form. Every
          field, label, section and confirmation mirrors the PDF's source,
          Tentai Business\Clients\Zambia Hardware\_workshop\make_orderform.cjs;
-         change both together. The order is sent as one structured lead to
-         vi-api's POST /frontdesk/lead (no vi-api change): see
-         /landing/order-form.js for what the owner receives. -->
+         change both together. Made country-agnostic the same day (owner: "if
+         I ever branch out I don't want to redo everything"): the buyer picks
+         a country, and every country-specific word on the page is a
+         <span data-m="..."> that /landing/order-form.js fills from its
+         MARKETS table. Zambia's entry reproduces the PDF word for word; a new
+         market is one entry there. The text inside each span is what shows
+         before a country is chosen. The order is sent as one structured lead
+         to vi-api's POST /frontdesk/lead (no vi-api change). -->
 
     <nav class="navbar">
         <div class="nav-content">
@@ -86,7 +91,7 @@
             <div class="section-header" style="margin-bottom: 0;">
                 <span class="section-badge">Hardware orders</span>
                 <h1 class="section-title" style="margin-top: 1.25rem;">Order Form</h1>
-                <p class="section-subtitle">Fill this in to place an order. We use it to make <strong>your invoice, the shipping label and the US export papers</strong>, so please write your company details exactly as they appear on your PACRA and ZRA records.</p>
+                <p class="section-subtitle">Fill this in to place an order. We use it to make <strong>your invoice, the shipping label and the US export papers</strong>, so please write your company details exactly as they appear on your <span data-m="records">company registration and tax records</span>.</p>
                 <p class="of-legend"><span class="of-star" aria-hidden="true">&#9733;</span> = needed before we can invoice.</p>
             </div>
         </div>
@@ -109,34 +114,42 @@
                             <label for="of-trading_name">Trading name (if different)</label>
                             <input id="of-trading_name" name="trading_name" type="text" maxlength="160" autocomplete="off">
                         </div>
-                        <div class="of-field of-s2 of-half">
-                            <label for="of-tpin">TPIN (ZRA) <span class="of-star" aria-hidden="true">&#9733;</span></label>
-                            <input id="of-tpin" name="tpin" type="text" required maxlength="20" inputmode="numeric" autocomplete="off">
+                        <div class="of-field of-s2">
+                            <label for="of-country">Country <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                            <!-- Options come from order-form.js (every country it can ship to). -->
+                            <select id="of-country" name="country" required autocomplete="country">
+                                <option value="">Choose&hellip;</option>
+                            </select>
                         </div>
                         <div class="of-field of-s2 of-half">
-                            <label for="of-pacra_no">PACRA registration no.</label>
-                            <input id="of-pacra_no" name="pacra_no" type="text" maxlength="30" autocomplete="off">
+                            <label for="of-tax_id"><span data-m="taxId">Tax ID / VAT no.</span> <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                            <input id="of-tax_id" name="tax_id" type="text" required maxlength="30" autocomplete="off">
+                        </div>
+                        <div class="of-field of-s2 of-half">
+                            <label for="of-reg_no"><span data-m="regNo">Company registration no.</span></label>
+                            <input id="of-reg_no" name="reg_no" type="text" maxlength="30" autocomplete="off">
                         </div>
                         <div class="of-field of-s2">
                             <label for="of-director">Owner or director (full name) <span class="of-star" aria-hidden="true">&#9733;</span></label>
                             <input id="of-director" name="director" type="text" required maxlength="120" autocomplete="off">
                         </div>
-                        <div class="of-field of-s3">
-                            <label for="of-address">Physical address (plot, street, area) <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                        <div class="of-field of-s4">
+                            <label for="of-address"><span data-m="address">Physical address (street, area)</span> <span class="of-star" aria-hidden="true">&#9733;</span></label>
                             <input id="of-address" name="address" type="text" required maxlength="200" autocomplete="street-address">
                         </div>
-                        <div class="of-field of-s1 of-half">
+                        <div class="of-field of-s2 of-half">
                             <label for="of-city">City / town <span class="of-star" aria-hidden="true">&#9733;</span></label>
                             <input id="of-city" name="city" type="text" required maxlength="80" autocomplete="address-level2">
                         </div>
-                        <div class="of-field of-s1 of-half">
-                            <label for="of-province">Province</label>
+                        <div class="of-field of-s2 of-half">
+                            <label for="of-province"><span data-m="region">Province / state / region</span></label>
                             <input id="of-province" name="province" type="text" maxlength="80" autocomplete="address-level1">
                         </div>
-                        <div class="of-field of-s1 of-half">
+                        <div class="of-field of-s2 of-half">
                             <label for="of-postal_code">Postal code</label>
                             <input id="of-postal_code" name="postal_code" type="text" maxlength="20" autocomplete="postal-code">
                         </div>
+                        <p class="of-hint">Buying within the US? This form is for export orders, so <button type="button" class="of-link" data-contact="hardware quote (US)" data-contact-hint="What do you need? List the items and quantities (or describe the job), where it's going (city and state), and when you need it.">request a quote</button> instead.</p>
                     </div>
                 </section>
 
@@ -159,8 +172,8 @@
                                 <input id="of-email" name="email" type="email" required maxlength="254" autocomplete="email" inputmode="email">
                             </div>
                             <div class="of-field of-s6">
-                                <label for="of-phone">Phone / WhatsApp (with +260) <span class="of-star" aria-hidden="true">&#9733;</span></label>
-                                <input id="of-phone" name="phone" type="tel" required maxlength="40" autocomplete="tel" placeholder="+260">
+                                <label for="of-phone">Phone / WhatsApp (with <span data-m="dial">country code</span>) <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                                <input id="of-phone" name="phone" type="tel" required maxlength="40" autocomplete="tel" placeholder="+">
                             </div>
                         </div>
                     </section>
@@ -172,7 +185,7 @@
                         <div class="of-grid">
                             <div class="of-field of-s4">
                                 <label for="of-forwarder">Forwarder in the US <span class="of-star" aria-hidden="true">&#9733;</span></label>
-                                <input id="of-forwarder" name="forwarder" type="text" required maxlength="120" value="Zam Express" autocomplete="off">
+                                <input id="of-forwarder" name="forwarder" type="text" required maxlength="120" autocomplete="off">
                             </div>
                             <div class="of-field of-s2">
                                 <label for="of-mode">Air or sea <span class="of-star" aria-hidden="true">&#9733;</span></label>
@@ -187,7 +200,7 @@
                                 <input id="of-forwarder_ref" name="forwarder_ref" type="text" maxlength="120" autocomplete="off">
                             </div>
                             <div class="of-field of-s6">
-                                <label for="of-receiver">Who collects in Zambia, if not you (name, phone)</label>
+                                <label for="of-receiver">Who collects in <span data-m="place">your country</span>, if not you (name, phone)</label>
                                 <input id="of-receiver" name="receiver" type="text" maxlength="160" autocomplete="off">
                             </div>
                         </div>
@@ -317,8 +330,8 @@
                     <h2 id="of-h7"><span class="of-n">7 &middot;</span> Please confirm <span class="of-star" aria-hidden="true">&#9733;</span></h2>
                     <p class="of-why">By sending this form, we confirm that:</p>
                     <ol class="of-confirm">
-                        <li><label><input type="checkbox" name="confirm_1" required><span>These goods are for our business to resell in Zambia. We will not send them to a country under US sanctions, or to anyone for military or weapons use.</span></label></li>
-                        <li><label><input type="checkbox" name="confirm_2" required><span>Prices are for delivery to our forwarder in the US. Freight, the forwarder&rsquo;s insurance (optional), and Zambian VAT and duty are ours to pay, to the forwarder or at clearance.</span></label></li>
+                        <li><label><input type="checkbox" name="confirm_1" required><span>These goods are for our business to resell in <span data-m="place">our country</span>. We will not send them to a country under US sanctions, or to anyone for military or weapons use.</span></label></li>
+                        <li><label><input type="checkbox" name="confirm_2" required><span>Prices are for delivery to our forwarder in the US. Freight, the forwarder&rsquo;s insurance (optional), and <span data-m="vat">import taxes and duty</span> are ours to pay, to the forwarder or at clearance.</span></label></li>
                         <li><label><input type="checkbox" name="confirm_3" required><span><strong>Once our forwarder receives the goods, they are ours and at our risk.</strong> From then on, Tentai Technology is not responsible for loss, damage, delay or customs holds; any claim is made with the forwarder or its insurer.</span></label></li>
                     </ol>
                     <p class="of-ours">From us: our invoice and the US export papers always show the real price you paid.</p>
@@ -439,6 +452,6 @@
          would land on top of a buyer half way through the form. -->
     <script src="/landing/landing.js?v=20260805proof"></script>
     <script src="/landing/contact-modal.js?v=20261027hardware" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
-    <script src="/landing/order-form.js?v=20261104order" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
+    <script src="/landing/order-form.js?v=20261104intl" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
 </body>
 </html>

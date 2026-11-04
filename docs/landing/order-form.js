@@ -14,6 +14,13 @@
 // · A filled `company` field is the honeypot: the lead is dropped and the
 //   reply still says ok. The form's own honeypot input is named tt_hp, because
 //   autofill puts the buyer's company name into a field called "company".
+//
+// Country-agnostic (owner, 2026-11-04: "if I ever branch out I don't want to
+// have to redo everything"). The buyer picks a country; every country-specific
+// word on the page is a <span data-m="key"> filled from MARKETS below. A new
+// market with its own paperwork words is one entry there; any other country
+// already works with GENERIC's words and its own name. /order?country=ZM opens
+// with a country chosen, for links sent to one market's buyers.
 (() => {
     const script = document.currentScript;
     if (!script) return;
@@ -27,6 +34,57 @@
     const MAIL = 'shykem.middleton@tentaitech.com';
     // The server's own check (routes/frontdesk.ts EMAIL_RE).
     const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+    // ── Markets ──
+    // The words a country's paperwork uses. `place` is the country's name and
+    // is never set here. The *Short keys label the order text the owner gets.
+    const GENERIC = {
+        records: 'company registration and tax records',
+        taxId: 'Tax ID / VAT no.', taxShort: 'Tax ID',
+        regNo: 'Company registration no.', regShort: 'Reg. no.',
+        address: 'Physical address (street, area)',
+        region: 'Province / state / region',
+        dial: 'country code',
+        vat: place => `import taxes and duty in ${place}`,
+        forwarder: '',
+    };
+    const MARKETS = {
+        // The PDF form's own words (make_orderform.cjs), so a Zambian buyer
+        // reads the same form online as on paper.
+        ZM: {
+            records: 'PACRA and ZRA records',
+            taxId: 'TPIN (ZRA)', taxShort: 'TPIN',
+            regNo: 'PACRA registration no.', regShort: 'PACRA no.',
+            address: 'Physical address (plot, street, area)',
+            region: 'Province',
+            dial: '+260',
+            vat: () => 'Zambian VAT and duty',
+            forwarder: 'Zam Express',
+        },
+    };
+    const market = code => ({ ...GENERIC, ...(MARKETS[code] || {}) });
+
+    // ISO 3166-1 codes of the places this form ships to (uninhabited
+    // territories left out). Names come from the browser, in English.
+    const CODES = ('AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT ' +
+        'BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI ' +
+        'FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IR ' +
+        'IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ' +
+        'ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM ' +
+        'PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG ' +
+        'TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW').split(' ');
+    // Never offered: the US itself (an export form; the hint under Country
+    // sends US buyers to the quote form), and destinations under broad US
+    // sanctions or export bans on this kind of goods. The owner decides this
+    // list; every order is still screened before it ships.
+    const NOT_OFFERED = new Set(['US', 'CU', 'IR', 'KP', 'SY', 'RU', 'BY']);
+    const NAME_FIX = { CD: 'Congo (DRC)', CG: 'Congo (Republic)', HK: 'Hong Kong', MO: 'Macao' };
+    // Said with "the": "resell in the United Kingdom".
+    const WITH_THE = new Set(['AE', 'AX', 'BS', 'CC', 'CF', 'CK', 'DO', 'FK', 'FO', 'GB', 'GM', 'KM', 'KY', 'MH', 'MP', 'MV', 'NL', 'PH', 'SB', 'TC', 'VG', 'VI']);
+    let regionNames = null;
+    try { regionNames = new Intl.DisplayNames(['en'], { type: 'region' }); } catch (_) { /* codes shown instead */ }
+    const countryName = code => NAME_FIX[code] || regionNames?.of(code) || code;
+    const placeName = code => (WITH_THE.has(code) ? 'the ' : '') + countryName(code);
 
     const form = document.getElementById('orderForm');
     if (!form) return;
@@ -43,6 +101,38 @@
         const d = new Date();
         dateInput.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
+
+    // ── Country: fills the list, then the page's country words ──
+    const countrySel = form.elements.country;
+    CODES.filter(c => !NOT_OFFERED.has(c))
+        .map(c => [c, countryName(c)])
+        .sort((a, b) => a[1].localeCompare(b[1], 'en'))
+        .forEach(([c, name]) => countrySel.add(new Option(name, c)));
+    const wanted = (new URLSearchParams(location.search).get('country') || '').toUpperCase();
+    if (wanted && [...countrySel.options].some(o => o.value === wanted)) countrySel.value = wanted;
+
+    const words = [...document.querySelectorAll('[data-m]')];
+    words.forEach(s => { s.dataset.unset = s.textContent; });
+    let lastForwarder = '';
+    const applyMarket = () => {
+        const code = countrySel.value;
+        const m = market(code);
+        const place = code ? placeName(code) : '';
+        words.forEach(s => {
+            const key = s.dataset.m;
+            s.textContent = !code ? s.dataset.unset
+                : key === 'place' ? place
+                : key === 'vat' ? m.vat(place)
+                : m[key];
+        });
+        form.elements.phone.placeholder = code && m.dial.startsWith('+') ? m.dial : '+';
+        // A market's usual forwarder, unless the buyer typed their own.
+        const fwd = form.elements.forwarder;
+        if (!fwd.value.trim() || fwd.value === lastForwarder) fwd.value = code ? m.forwarder : '';
+        lastForwarder = code ? m.forwarder : '';
+    };
+    countrySel.addEventListener('change', applyMarket);
+    applyMarket();
 
     // ── Item rows: 8, as on the PDF; the hidden ones open one at a time ──
     const syncAdd = () => { addBtn.hidden = !rows.some(r => r.hidden); };
@@ -75,17 +165,21 @@
         const L = [];
         const add = (label, v) => { v = one(v); if (v) L.push(`${label}: ${v}`); };
         const join = (sep, ...parts) => parts.filter(Boolean).join(sep);
+        const code = countrySel.value;
+        const m = market(code);
+        const country = code ? countryName(code) : '';
 
-        L.push('HARDWARE ORDER · tentaitech.com/order');
+        // The country is in the first line, so every alert shows it at once.
+        L.push(`HARDWARE ORDER · ${country || 'country not chosen'} · tentaitech.com/order`);
         add('Price list', val('price_list'));
 
         L.push('', '1 COMPANY');
         add('Registered name', val('company_name'));
         add('Trading name', val('trading_name'));
-        add('TPIN', val('tpin'));
-        add('PACRA no.', val('pacra_no'));
+        add(m.taxShort, val('tax_id'));
+        add(m.regShort, val('reg_no'));
         add('Owner/director', val('director'));
-        add('Address', join(', ', val('address'), val('city'), val('province'), val('postal_code')));
+        add('Address', join(', ', val('address'), val('city'), val('province'), val('postal_code'), country));
 
         L.push('', '2 CONTACT');
         add('Contact', join(', ', val('contact_name'), val('contact_role')));
@@ -96,7 +190,7 @@
         add('Forwarder', val('forwarder'));
         add('Air or sea', val('mode'));
         add('Name/account at forwarder', val('forwarder_ref'));
-        add('Collects in Zambia', val('receiver'));
+        add(`Collects in ${code ? placeName(code) : 'their country'}`, val('receiver'));
 
         L.push('', '4 ITEMS (item | storage/colour | new/refurb | qty | list price)');
         filledRows().forEach((v, i) => {
@@ -108,7 +202,8 @@
         add('Method', val('pay_method'));
 
         // Sending needs all three boxes ticked, so this line is always true.
-        L.push('', `7 CONFIRMED terms 1, 2 and 3 (form wording of ${TERMS_VERSION})`);
+        // The country names the wording they ticked (terms 1 and 2 carry it).
+        L.push('', `7 CONFIRMED terms 1, 2 and 3 for resale in ${code ? placeName(code) : 'their country'} (form wording of ${TERMS_VERSION})`);
         add('Name', join(', ', val('sign_name'), val('sign_role')));
         add('Signature', val('signature'));
         add('Date', val('sign_date'));
@@ -136,9 +231,12 @@
     function setChecks() {
         form.querySelectorAll('input, select, textarea').forEach(el => el.setCustomValidity(''));
         const email = form.elements.email;
-        if (email.value.trim() && !EMAIL_RE.test(email.value.trim())) email.setCustomValidity('Please enter a full email address, like name@company.co.zm.');
+        if (email.value.trim() && !EMAIL_RE.test(email.value.trim())) email.setCustomValidity('Please enter a full email address, like name@company.com.');
         const phone = form.elements.phone;
-        if (phone.value.trim() && phone.value.replace(/\D/g, '').length < 9) phone.setCustomValidity('Please enter the full number, with +260.');
+        const dial = market(countrySel.value).dial;
+        if (phone.value.trim() && phone.value.replace(/\D/g, '').length < 8) {
+            phone.setCustomValidity(`Please enter the full number, with ${dial.startsWith('+') ? dial : 'the country code'}.`);
+        }
         // Section 4 is ★: at least one item, and every row that is started
         // needs its item and quantity.
         let any = false;
