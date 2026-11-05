@@ -106,37 +106,37 @@
 <main id="main">
 
 <!-- ═══ HERO ═══ -->
-<header class="hero">
-  <div class="glow glow-hero"></div>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow ring"><span class="dot"></span><span class="aut">AI &middot; Software &middot; Hardware</span></span>
-      <h1>AI, software and hardware, <span class="hi">from one team.</span></h1>
-      <p class="sub">We build AI assistants and custom software for businesses, and supply the hardware they run on, across the US and worldwide.</p>
-      <div class="cta">
-        <button type="button" class="btn btn-primary ring" data-contact="start a project">Start a project</button>
-        <a href="/order" class="btn btn-ghost ring">Order hardware</a>
-      </div>
-    </div>
-    <div class="stage">
-      <div class="glass ring">
-        <div class="gh">
-          <img src="/assets/vi-about-480.jpg" alt="" width="40" height="40">
-          <div><b>Vi</b><small><i aria-hidden="true"></i>Online &middot; Tentai's front desk</small></div>
-        </div>
-        <div aria-hidden="true">
-          <div class="m v">Hi, I'm Vi. What are you working on?</div>
-          <div class="m u">We need 20 laptops and a booking site.</div>
-          <div class="m v">We can do both on one quote. Where's it shipping?</div>
-        </div>
-        <button type="button" class="inp" data-open-frontdesk aria-label="Chat with Vi, Tentai's front desk">
-          <span>Message Vi&hellip;</span><span class="send" aria-hidden="true"><svg><use href="#ic-send"/></svg></span>
-        </button>
-      </div>
-      <div class="float f1 ring" aria-hidden="true"><span class="ic ring"><svg><use href="#ic-ok"/></svg></span><span>One quote<small>Laptops + booking site</small></span></div>
-      <div class="float f2 ring" aria-hidden="true"><span class="ic ring"><svg><use href="#ic-hw"/></svg></span><span>Ships US &amp; worldwide<small>Genuine, set up, delivered</small></span></div>
-    </div>
+<!-- Owner 2026-11-04, of the old hero: "Her face in the back ground and the
+     minimal words then you scroll down to the rest." So Vi's portrait fills
+     the first screen behind a few words, and everything else starts on scroll.
+     The art direction (tall 3:4 render for portrait screens, landscape master
+     otherwise) is carried over from the old #heroPortrait; see site.css. -->
+<header class="hero hero-face">
+  <div class="hero-photo" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" type="image/avif"
+              srcset="/assets/vi-tall-480.avif 480w, /assets/vi-tall-696.avif 696w, /assets/vi-tall-928.avif 928w" sizes="100vw">
+      <source media="(max-aspect-ratio: 1/1)"
+              srcset="/assets/vi-tall-480.jpg 480w, /assets/vi-tall-696.jpg 696w, /assets/vi-tall-928.jpg 928w" sizes="100vw">
+      <source type="image/avif"
+              srcset="/assets/vi-portrait-960.avif 960w, /assets/vi-portrait-1440.avif 1440w, /assets/vi-portrait-1920.avif 1920w, /assets/vi-portrait-2560.avif 2560w" sizes="125vw">
+      <img src="/assets/vi-portrait.jpg"
+           srcset="/assets/vi-portrait-960.jpg 960w, /assets/vi-portrait-1440.jpg 1440w, /assets/vi-portrait.jpg 1800w, /assets/vi-portrait-1920.jpg 1920w, /assets/vi-portrait-2560.jpg 2560w"
+           sizes="125vw" alt="" fetchpriority="high">
+    </picture>
   </div>
+  <div class="glow glow-face"></div>
+  <div class="wrap hero-in">
+    <span class="eyebrow ring"><span class="dot"></span><span class="aut">Veteran-owned &middot; Since 2023</span></span>
+    <h1>AI, software and hardware, <span class="hi">from one team.</span></h1>
+    <p class="sub">AI assistants, custom software and the hardware to run them, shipped US and worldwide.</p>
+    <div class="cta">
+      <button type="button" class="btn btn-primary ring" data-contact="start a project">Start a project</button>
+      <a href="/order" class="btn btn-ghost ring">Order hardware</a>
+    </div>
+    <button type="button" class="tlink" data-open-frontdesk>Or talk to Vi <span aria-hidden="true">&rarr;</span></button>
+  </div>
+  <a href="#services" class="scroll-cue" aria-label="Scroll to what we do"><span>Scroll</span><i aria-hidden="true"></i></a>
 </header>
 
 <!-- ═══ CREDENTIALS ═══ -->

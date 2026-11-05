@@ -126,6 +126,85 @@ h3 { font-size: 20px; line-height: 1.25; margin-bottom: 8px; }
 .hero .sub { font-size: 18px; line-height: 1.6; max-width: 34rem; margin-bottom: 32px; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
+/* ── Home hero: her face behind a few words (owner 2026-11-04) ──
+   First screen = Vi's portrait + headline + two buttons; the rest starts on
+   scroll. Framing carries over the old #heroPortrait's measured art direction:
+   the landscape master is 1.784:1 with her face from ~25% (hairline) to ~92%
+   (chin) of its height; portrait screens get the native 3:4 render instead. */
+.hero-face { --H: calc(100vh - var(--nav-h)); min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h));
+             display: flex; flex-direction: column; justify-content: flex-start; text-align: center; background: #000; }
+@supports (height: 1svh) { .hero-face { --H: calc(100svh - var(--nav-h)); } }
+.hero-photo { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.hero-photo picture { display: contents; }
+/* PLACED BY THE EYES, not by `cover` (owner's reference: eyes clear at the top,
+   words beneath). One fixed crop put the headline across her eyes at 1920x1080
+   and on tablets, so the photo is sized and placed from the screen instead:
+   --h = rendered photo height; her eyes sit at 40% of the landscape master, so
+   top = 26% of the screen minus 40% of the photo puts them at ~26% down.
+   1.233 x screen is the least height that still reaches the bottom; wider
+   screens need 100vw/1.784 to cover the width, and there the second `top`
+   term lifts the photo just enough to keep her chin in frame. */
+.hero-photo { --h: max(calc(var(--H) * 1.233), calc(100vw / 1.784));
+              --top: max(calc(var(--H) * .26 - var(--h) * .40), calc(var(--H) - var(--h) * .98)); }
+.hero-photo img { position: absolute; left: 50%; top: var(--top); height: var(--h); width: auto; max-width: none; transform: translateX(-50%);
+                  filter: saturate(.88) brightness(.9);
+                  /* soft bottom edge: where the words run past one screen (a phone on
+                     its side) the hero outgrows the photo, and this hides the seam */
+                  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 82%, transparent 100%); }
+/* Black, not warm: her eyes kept light, a pool of shade behind the words, and
+   a full fade to #000 at the bottom so the page flows on. */
+.hero-photo::after { content: ""; position: absolute; inset: 0; background:
+    radial-gradient(ellipse 44% 34% at 50% 56%, rgba(0,0,0,.5), transparent 75%),
+    linear-gradient(180deg, rgba(0,0,0,.42) 0%, rgba(0,0,0,.3) 24%, rgba(0,0,0,.5) 40%, rgba(0,0,0,.6) 72%, #000 100%); }
+/* Purple as light: rising from below and the edges, never over her face. */
+.glow-face { z-index: 1; background:
+    radial-gradient(55% 42% at 50% 104%, rgba(106,58,168,.55), transparent 72%),
+    radial-gradient(26% 46% at 0% 62%, rgba(106,58,168,.34), transparent 72%),
+    radial-gradient(26% 46% at 100% 62%, rgba(106,58,168,.34), transparent 72%); }
+/* The words start a little below her eyes (eyes ~26%, words from 34%). */
+.hero-in { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding-top: calc(var(--H) * .34); padding-bottom: 96px; }
+.hero-face h1 { font-size: clamp(38px, 4.8vw, 66px); text-shadow: 0 2px 34px rgba(0,0,0,.55); }
+.hero-face h1 .hi { display: block; }
+.hero-face .sub { max-width: 32rem; margin: 0 auto 30px; color: #e4e4ea; text-shadow: 0 1px 18px rgba(0,0,0,.6); }
+.hero-face .cta { justify-content: center; }
+.hero-face .tlink { margin-top: 10px; }
+.scroll-cue { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px;
+              font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.scroll-cue i { display: block; width: 1px; height: 34px; background: linear-gradient(180deg, #F3DC8E, rgba(140,109,31,0)); }
+@media (prefers-reduced-motion: no-preference) {
+    .scroll-cue i { animation: cue 2.4s ease-in-out infinite; transform-origin: top; }
+    @keyframes cue { 0%, 100% { transform: scaleY(.45); opacity: .5; } 50% { transform: scaleY(1); opacity: 1; } }
+}
+/* Portrait screens get the native 3:4 render (the <source media> matches this
+   query). It is full width; its eyes sit at ~45% of its height, so this puts
+   them ~22% down the screen. The photo ends mid-screen, so it fades out on its
+   own and the words sit over the fade below her face. */
+@media (max-aspect-ratio: 1/1) {
+    .hero-face { justify-content: flex-end; }
+    .hero-photo { --h: calc(100vw / .75); --top: calc(var(--H) * .22 - var(--h) * .45); }
+    .hero-photo img { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 98%); mask-image: linear-gradient(180deg, #000 70%, transparent 98%); }
+    .hero-photo::after { background:
+        linear-gradient(180deg, rgba(0,0,0,.22) 0%, rgba(0,0,0,.1) 22%, rgba(0,0,0,.45) 36%, rgba(0,0,0,.8) 50%, rgba(0,0,0,.94) 62%, #000 74%); }
+    .hero-in { padding-top: 0; padding-bottom: 84px; }
+    .hero-face h1 { font-size: clamp(38px, 7vw, 60px); }
+}
+/* Short phones (iPhone SE class): the words would reach her eyes, so lift her
+   eyes higher and drop the pill and the scroll hint (the strip below repeats
+   "Veteran-owned · Since 2023"). */
+@media (max-aspect-ratio: 1/1) and (max-height: 740px) {
+    .hero-photo { --top: calc(var(--H) * .16 - var(--h) * .45); }
+    .hero-face .eyebrow, .hero-face .scroll-cue { display: none; }
+    .hero-in { padding-bottom: 40px; }
+}
+/* Tablets and phones: the two buttons side by side, so the words stay under
+   her face (the shared ≤860 rule would stack them full width). */
+@media (max-width: 860px) { .hero.hero-face .cta .btn { flex: 0 0 auto; } }
+@media (max-width: 560px) {
+    .hero.hero-face .cta { flex-wrap: nowrap; width: 100%; gap: 10px; }
+    .hero.hero-face .cta .btn { flex: 1 1 0; min-width: 0; padding: 0 12px; }
+}
+@media (max-width: 360px) { .hero.hero-face .cta .btn { font-size: 14px; padding: 0 8px; } }
+
 .stage { position: relative; max-width: 440px; width: 100%; margin-left: auto; padding: 26px 0 30px; }
 .glass { background: rgba(10,8,18,.62); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-radius: 22px; padding: 20px; box-shadow: 0 30px 80px rgba(0,0,0,.55); }
 .gh { display: flex; align-items: center; gap: 10px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
