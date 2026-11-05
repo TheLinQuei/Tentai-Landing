@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Hardware Order Form — Tentai Technology</title>
+    <title>Hardware Order Form · Tentai Technology</title>
     <meta name="description" content="Place a hardware order with Tentai Technology. We use this form to make your invoice, the shipping label and the US export papers.">
     <link rel="canonical" href="https://tentaitech.com/order.html">
 
@@ -16,21 +16,20 @@
     <meta name="tdm-policy" content="https://tentaitech.com/license.html">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Hardware Order Form — Tentai Technology">
+    <meta property="og:title" content="Hardware Order Form · Tentai Technology">
     <meta property="og:description" content="Fill this in to place a hardware order. Before you pay, we reply with a firm price and a delivery date.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://tentaitech.com/order.html">
 
-    <!-- Theme -->
-    <meta name="theme-color" content="#B8963F">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/icon-48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/icon-180.png">
 
-    <!-- Favicon -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='g' cx='50%25' cy='35%25' r='65%25'><stop offset='0%25' stop-color='%23D4B876'/><stop offset='60%25' stop-color='%23D4B876'/><stop offset='100%25' stop-color='%23B8963F'/></radialGradient></defs><circle cx='32' cy='32' r='28' fill='url(%23g)' opacity='0.9'/><circle cx='32' cy='32' r='18' fill='url(%23g)'/></svg>">
-
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- Analytics Configuration -->
     <script>
@@ -38,10 +37,21 @@
     </script>
     <script src="/landing/analytics.js" defer></script>
 
-    <link rel="stylesheet" href="/landing/landing.css?v=20260806about">
-    <link rel="stylesheet" href="/landing/order.css?v=20261104us">
+    <link rel="stylesheet" href="/landing/site.css?v=20261104">
+    <link rel="stylesheet" href="/landing/order.css?v=20261104redesign">
 </head>
 <body>
+<a class="skip" href="#orderForm">Skip to the form</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="au-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="32" y2="32">
+      <stop offset="0" stop-color="#8C6D1F"/><stop offset=".18" stop-color="#E9CF7A"/><stop offset=".3" stop-color="#FFF4C9"/>
+      <stop offset=".46" stop-color="#D7B24A"/><stop offset=".62" stop-color="#A9842C"/><stop offset=".8" stop-color="#F3DC8E"/><stop offset="1" stop-color="#B8933A"/>
+    </linearGradient>
+  </defs>
+  <symbol id="em" viewBox="-1.5 -1.5 35 35"><g fill="none" stroke="url(#au-g)" stroke-width="1.6" stroke-linejoin="miter"><path d="M9.96 .6 L.6 9.96 L10.17 10.17 Z"/><path d="M22.04 .6 L21.83 10.17 L31.4 9.96 Z"/><path d="M10.17 21.83 L.6 22.04 L9.96 31.4 Z"/><path d="M21.83 21.83 L22.04 31.4 L31.4 22.04 Z"/><path d="M16 0 V32 M0 16 H32"/></g></symbol>
+</svg>
 
     <!-- Added 2026-11-04: the online copy of the hardware order form. Every
          field, label, section and confirmation mirrors the PDF's source,
@@ -58,50 +68,43 @@
          instead of import taxes. The order is sent as one structured lead
          to vi-api's POST /frontdesk/lead (no vi-api change). -->
 
-    <nav class="navbar">
-        <div class="nav-content">
-            <a href="/" class="brand">
-                <div class="logo">
-                    <svg viewBox="0 0 64 64" width="40" height="40">
-                        <defs>
-                            <radialGradient id="logoGrad" cx="50%" cy="35%" r="65%">
-                                <stop offset="0%" stop-color="#D4B876"/>
-                                <stop offset="60%" stop-color="#D4B876"/>
-                                <stop offset="100%" stop-color="#B8963F"/>
-                            </radialGradient>
-                        </defs>
-                        <circle cx="32" cy="32" r="28" fill="url(#logoGrad)" opacity="0.9"/>
-                        <circle cx="32" cy="32" r="18" fill="url(#logoGrad)"/>
-                    </svg>
-                </div>
-                <div class="brand-text">
-                    <span class="brand-name">Tentai Technology</span>
-                    <span class="brand-tagline">AI &middot; Software &middot; Hardware</span>
-                </div>
-            </a>
-            <div class="nav-links">
-                <a href="/#services">Services</a>
-                <a href="/hardware">Hardware</a>
-                <a href="/beta">Make your AI</a>
-                <a href="/about">About</a>
-            </div>
+    <nav class="nav" aria-label="Main">
+      <div class="wrap nav-in">
+        <a href="/" class="brand" aria-label="Tentai Technology, home"><svg class="emb" aria-hidden="true"><use href="#em"/></svg><span class="aut">Tentai Technology</span></a>
+        <div class="nav-links">
+          <a href="/#ai">AI</a>
+          <a href="/#software">Software</a>
+          <a href="/hardware" aria-current="page">Hardware</a>
+          <a href="/about">About</a>
+          <button type="button" class="pillbtn ring" data-contact="start a project">Start a project</button>
         </div>
+        <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+          <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="mnav" id="mnav">
+        <a href="/#ai">AI</a>
+        <a href="/#software">Software</a>
+        <a href="/hardware" aria-current="page">Hardware</a>
+        <a href="/about">About</a>
+        <button type="button" class="btn btn-primary ring" data-contact="start a project">Start a project</button>
+      </div>
     </nav>
 
-    <!-- Page header -->
-    <header class="of-header">
-        <div class="container">
-            <div class="section-header" style="margin-bottom: 0;">
-                <span class="section-badge">Hardware orders</span>
-                <h1 class="section-title" style="margin-top: 1.25rem;">Order Form</h1>
-                <p class="section-subtitle">Fill this in to place an order. We use it to make <strong data-m="docs">your invoice, the shipping label and the US export papers</strong>, so please write your company details exactly as they appear on your <span data-m="records">company registration and tax records</span>.</p>
-                <p class="of-legend"><span class="of-star" aria-hidden="true">&#9733;</span> = needed before we can invoice.</p>
-            </div>
+    <!-- Page header (2026-11-04 redesign: new look; the data-m spans are unchanged, order-form.js fills them) -->
+    <header class="page-head of-header">
+        <div class="glow glow-hero"></div>
+        <div class="wrap">
+            <span class="eyebrow ring"><span class="dot"></span><span class="aut">Hardware orders</span></span>
+            <h1>Order <span class="hi">Form</span></h1>
+            <p class="lede">Fill this in to place an order. We use it to make <strong data-m="docs">your invoice, the shipping label and the US export papers</strong>, so please write your company details exactly as they appear on your <span data-m="records">company registration and tax records</span>.</p>
+            <p class="of-legend"><span class="of-star" aria-hidden="true">&#9733;</span> = needed before we can invoice.</p>
         </div>
     </header>
 
-    <main class="section of-main">
-        <div class="container of-container">
+    <main class="of-main" id="main">
+        <div class="wrap of-container">
             <form id="orderForm" class="of-form" novalidate autocomplete="on">
 
                 <!-- 1 · Your company -->
@@ -290,7 +293,7 @@
                             <div class="of-cell of-c-price"><label for="of-price_8">List price (USD)</label><input id="of-price_8" name="price_8" type="text" maxlength="12" inputmode="decimal" autocomplete="off"></div>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-small of-add" id="of-add">+ Add another item</button>
+                    <button type="button" class="btn btn-ghost btn-sm ring of-add" id="of-add">+ Add another item</button>
                 </section>
 
                 <div class="of-row2">
@@ -367,23 +370,23 @@
 
                 <div class="of-send">
                     <p class="of-err" id="of-err" role="alert" hidden></p>
-                    <button type="submit" class="btn btn-primary of-submit">Send order</button>
+                    <button type="submit" class="btn btn-primary ring of-submit">Send order</button>
                     <p class="of-after">Before you pay, we reply with a firm price and a delivery date.</p>
                     <div class="of-copy" id="of-copy" hidden>
                         <p>Your order, ready to paste into an email to <a href="mailto:shykem.middleton@tentaitech.com">shykem.middleton@tentaitech.com</a>:</p>
                         <pre class="of-pre" id="of-copy-text"></pre>
-                        <button type="button" class="btn btn-small" data-copy="of-copy-text">Copy</button>
+                        <button type="button" class="btn btn-ghost btn-sm ring" data-copy="of-copy-text">Copy</button>
                     </div>
                 </div>
             </form>
 
             <div class="of-done" id="of-done" hidden tabindex="-1">
-                <span class="section-badge">Order received</span>
+                <span class="eyebrow ring"><span class="dot"></span><span class="aut">Order received</span></span>
                 <h2 class="of-done-title">Thank you. Your order is with us.</h2>
                 <p>Before you pay, we reply with a firm price and a delivery date. The invoice goes to <strong id="of-done-email"></strong>.</p>
                 <p class="of-done-sub">Your copy of what you sent:</p>
                 <pre class="of-pre" id="of-done-text"></pre>
-                <button type="button" class="btn btn-small" data-copy="of-done-text">Copy</button>
+                <button type="button" class="btn btn-ghost btn-sm ring" data-copy="of-done-text">Copy</button>
             </div>
 
             <p class="of-fine">
@@ -393,67 +396,30 @@
         </div>
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="logo">
-                        <svg viewBox="0 0 64 64" width="36" height="36">
-                            <defs>
-                                <radialGradient id="footerGrad" cx="50%" cy="35%" r="65%">
-                                    <stop offset="0%" stop-color="#D4B876"/>
-                                    <stop offset="60%" stop-color="#D4B876"/>
-                                    <stop offset="100%" stop-color="#B8963F"/>
-                                </radialGradient>
-                            </defs>
-                            <circle cx="32" cy="32" r="28" fill="url(#footerGrad)" opacity="0.9"/>
-                            <circle cx="32" cy="32" r="18" fill="url(#footerGrad)"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="footer-brand-name">Tentai Technology</div>
-                        <div class="footer-tagline">AI &middot; Software &middot; Hardware</div>
-                    </div>
-                </div>
-
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Explore</h4>
-                        <a href="/#services">Services</a>
-                        <a href="/hardware">Hardware &amp; IT</a>
-                        <a href="/beta">Make your AI</a>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Company</h4>
-                        <a href="/about">About</a>
-                        <a href="https://github.com/TheLinQuei">GitHub</a>
-                        <button type="button" data-contact="footer contact">Contact</button>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Legal</h4>
-                        <a href="/privacy.html">Privacy Policy</a>
-                        <a href="/terms.html">Terms of Use</a>
-                        <a href="/license.html">License &amp; IP</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2023-2026 Tentai Technology LC / Shykem Middleton. All rights reserved.</p>
-                <p style="font-size:0.85rem; opacity:0.7; margin-top:0.5rem;">
-                    Tentai Technology, Vi, and Vigil are trademarks of Tentai Technology LC. All software, brand assets, and site content are proprietary. <strong>Not licensed for AI/ML training.</strong> See <a href="/license.html" style="color:#D4B876;">License</a> &middot; <a href="/terms.html" style="color:#D4B876;">Terms</a> &middot; <a href="/privacy.html" style="color:#D4B876;">Privacy</a>.
-                </p>
-                <p class="footer-version">Tentai Technology LC &middot; est. 2023 &middot; v1.0.0 &middot; us-central1</p>
-            </div>
+    <!-- Footer (no "Talk to Vi" here: this page loads no front desk, see below) -->
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-top">
+          <div class="foot-brand">
+            <a href="/" class="brand" aria-label="Tentai Technology, home"><svg class="emb" aria-hidden="true"><use href="#em"/></svg><span class="aut">Tentai Technology</span></a>
+            <p>AI, software and hardware for businesses in the US and worldwide.</p>
+          </div>
+          <div class="foot-col"><h4 class="aut">AI</h4><a href="/#ai">AI for your business</a><a href="/beta">Make your own AI</a></div>
+          <div class="foot-col"><h4 class="aut">Software</h4><button type="button" data-contact="start a project">Websites</button><button type="button" data-contact="booking automation">Booking automation</button><a href="/#work">Client work</a></div>
+          <div class="foot-col"><h4 class="aut">Hardware</h4><a href="/hardware">Hardware &amp; IT</a><a href="/order">Place an order</a><button type="button" data-contact="hardware quote" data-contact-hint="What do you need? List the items and quantities (or describe the job), where it's going (city and country), and when you need it.">Request a quote</button></div>
+          <div class="foot-col"><h4 class="aut">Company</h4><a href="/about">About</a><button type="button" data-contact="footer contact">Contact</button><a href="https://github.com/TheLinQuei" target="_blank" rel="noopener">GitHub</a></div>
         </div>
+        <div class="foot-bot">
+          <span>&copy; 2023&ndash;2026 Tentai Technology LC &middot; Enid, Oklahoma</span>
+          <span><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/license.html">License &amp; IP</a></span>
+          <span class="tm">Tentai Technology, Vi and Vigil are trademarks of Tentai Technology LC. Site content is not licensed for AI training.</span>
+        </div>
+      </div>
     </footer>
 
     <!-- No frontdesk-panel.js here: it opens itself after 30 seconds, which
          would land on top of a buyer half way through the form. -->
-    <script src="/landing/landing.js?v=20260805proof"></script>
+    <script src="/landing/site.js?v=20261104" defer></script>
     <script src="/landing/contact-modal.js?v=20261027hardware" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
     <script src="/landing/order-form.js?v=20261104us" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
 </body>

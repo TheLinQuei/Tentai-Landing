@@ -5,13 +5,35 @@
    section numbers, the left hairline, and the Send button.
    ═══════════════════════════════════════════════════════════════════════ */
 
-.of-header { padding-top: 10rem; }
-.of-header .section-subtitle strong { color: var(--text-primary); font-weight: 600; }
-.section-header p.of-legend { margin-top: 0.9rem; font-size: 0.92rem; color: var(--text-caption); }
+/* 2026-11-04 redesign: the page now loads site.css instead of landing.css.
+   These are the old landing.css token names this file uses, mapped to the
+   new black / royal purple / metal gold palette, so the rules below keep
+   working unchanged. Behaviour (order-form.js) is untouched. */
+:root {
+    --text-primary: #fff;
+    --text-lede: #dcdce3;
+    --text-body: var(--body);
+    --text-caption: var(--muted);
+    --text-faint: #6f6f7c;
+    --gold-bright: #E2C46F;
+    --gold: #D7B24A;
+    --line-gold: rgba(215, 178, 74, 0.32);
+    --line-gold-strong: rgba(215, 178, 74, 0.6);
+    --bg-card: rgba(8, 8, 12, 0.72);
+    --radius-card: 18px;
+    --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+    --font-display: var(--display);
+    --font-body: var(--sans);
+    --font-mono: var(--sans);
+}
+
+.of-header { padding-bottom: 8px; }
+.of-header .lede strong { color: var(--text-primary); font-weight: 600; }
+.of-header .of-legend { margin-top: 0.9rem; font-size: 0.92rem; color: var(--text-caption); }
 .of-star { color: var(--gold-bright); }
 
-.of-main { padding: 3rem 0 5rem; }
-.of-container { max-width: 1000px; }
+.of-main { padding: 1rem 0 5rem; position: relative; }
+.of-container { max-width: calc(1000px + 2 * var(--gut)); }
 /* The site's grids set display, which beats the hidden attribute. */
 .of-container [hidden] { display: none !important; }
 
@@ -25,27 +47,31 @@ body.cta-on { padding-bottom: 0; }
 /* ── Sections ─────────────────────────────────────────────────────────── */
 .of-sec {
     margin-top: 1.25rem;
-    padding: 1.4rem 1.5rem 1.5rem;
+    padding: 1.5rem 1.6rem 1.6rem;
     background: var(--bg-card);
-    border: 1px solid var(--line);
-    border-left: 2px solid var(--line-gold-strong);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line-gold);
     border-radius: var(--radius-card);
 }
 .of-sec h2 {
     font-family: var(--font-display);
     font-size: 1.35rem;
-    font-weight: 500;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 0;
     line-height: 1.2;
     color: var(--text-primary);
 }
 .of-n {
     font-family: var(--font-mono);
     font-size: 0.8rem;
+    font-weight: 700;
     letter-spacing: 0.12em;
     color: var(--gold-bright);
     vertical-align: 0.15em;
 }
-.of-why { margin: 0.3rem 0 1.1rem; font-size: 0.88rem; font-style: italic; color: var(--text-caption); }
+.of-why { margin: 0.35rem 0 1.1rem; font-size: 0.9rem; color: var(--text-caption); }
 
 .of-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.25rem; }
 
@@ -61,8 +87,9 @@ body.cta-on { padding-bottom: 0; }
 .of-field label, .of-cell label, .of-thead span {
     margin-bottom: 0.4rem;
     font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.1em;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     line-height: 1.35;
     text-transform: uppercase;
     color: var(--text-body);
@@ -76,9 +103,9 @@ body.cta-on { padding-bottom: 0; }
     font-family: var(--font-body);
     font-size: 1rem;
     color: var(--text-primary);
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid rgba(212, 184, 118, 0.3);
-    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 10px;
     scroll-margin-top: 120px;
     transition: border-color 160ms var(--ease-lux), box-shadow 160ms var(--ease-lux);
 }
@@ -87,16 +114,16 @@ body.cta-on { padding-bottom: 0; }
     -webkit-appearance: none;
     appearance: none;
     padding-right: 2.2rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D4B876' stroke-width='1.5'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23E2C46F' stroke-width='1.5'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.85rem center;
 }
-.of-form select option { background: #16120D; color: #f4efe3; }
+.of-form select option { background: #0b0a10; color: #fff; }
 .of-form ::placeholder { color: var(--text-faint); }
 .of-form :is(input, select, textarea):focus-visible {
     outline: none;
-    border-color: var(--gold-bright);
-    box-shadow: 0 0 0 3px rgba(212, 184, 118, 0.16);
+    border-color: var(--rp-hi);
+    box-shadow: 0 0 0 3px rgba(185, 153, 240, 0.2);
 }
 /* Red only after a first try at sending. */
 .of-tried :is(input, select, textarea):invalid { border-color: #d47676; }
@@ -215,9 +242,7 @@ body.cta-on { padding-bottom: 0; }
 }
 
 @media (max-width: 720px) {
-    .of-header { padding-top: 7.5rem; }
     .of-main { padding: 2rem 0 4rem; }
-    .of-container { padding: 0 1rem; }
     .of-sec { padding: 1.15rem 1rem 1.25rem; }
 
     /* Two columns: short fields pair up, the rest run full width. */

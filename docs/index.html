@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Tentai Technology — your own AI, plus custom web, automation &amp; hardware</title>
-    <meta name="description" content="Tentai Technology builds an AI that's actually yours: you name it, you decide who it is, and it remembers you. Plus custom websites, booking automation, AI integrations, and hardware for your business.">
-    <meta name="keywords" content="Tentai Technology, Tentai, personal AI, AI companion, AI assistant, website design, booking automation, AI integration, custom software, hardware">
+    <title>Tentai Technology · AI, software and hardware for business</title>
+    <meta name="description" content="Tentai Technology builds AI assistants and custom software for businesses, and supplies the hardware they run on, across the US and worldwide. Veteran-owned, based in Enid, Oklahoma.">
+    <meta name="keywords" content="Tentai Technology, Tentai, AI assistants, business automation, custom software, website design, booking automation, AI integration, IT hardware, GPU workstations, IT procurement">
 
     <!-- IP / Copyright / AI training opt-out -->
     <meta name="author" content="Shykem (Tentai Technology)">
@@ -16,447 +16,313 @@
     <!-- TDM Reservation Protocol (W3C) — explicit machine-readable opt-out from text & data mining -->
     <meta name="tdm-reservation" content="1">
     <meta name="tdm-policy" content="https://tentaitech.com/license.html">
-        <!-- Cache Control: Tell CDNs not to cache HTML aggressively -->
     <meta http-equiv="Cache-Control" content="max-age=300, must-revalidate">
-        <!-- Open Graph -->
+    <!-- Open Graph -->
     <meta property="og:title" content="Tentai Technology">
-    <meta property="og:description" content="An AI that's actually yours: you name it, you decide who it is, and it remembers you. Plus custom websites, booking automation, AI integrations, and hardware for your business.">
+    <meta property="og:description" content="AI assistants and custom software for businesses, and the hardware they run on, from one team. US and worldwide.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Tentai Technology">
     <meta property="og:url" content="https://tentaitech.com/">
-    <meta property="og:image" content="https://tentaitech.com/assets/og-image.png?v=20261027">
+    <meta property="og:image" content="https://tentaitech.com/assets/og-image.png?v=20261104">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Tentai Technology — An AI that's actually yours.">
+    <meta property="og:image:alt" content="Tentai Technology">
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tentai Technology">
-    <meta name="twitter:description" content="An AI that's actually yours: you name it, you decide who it is, and it remembers you. Plus custom websites, booking automation, AI integrations, and hardware for your business.">
-    <meta name="twitter:image" content="https://tentaitech.com/assets/og-image.png?v=20261027">
+    <meta name="twitter:description" content="AI assistants and custom software for businesses, and the hardware they run on, from one team. US and worldwide.">
+    <meta name="twitter:image" content="https://tentaitech.com/assets/og-image.png?v=20261104">
 
-    <!-- Site name + organization for search results -->
     <script type="application/ld+json">
     {"@context":"https://schema.org","@graph":[
       {"@type":"WebSite","@id":"https://tentaitech.com/#website","url":"https://tentaitech.com/","name":"Tentai Technology","alternateName":"Tentai"},
-      {"@type":"Organization","@id":"https://tentaitech.com/#org","name":"Tentai Technology","legalName":"Tentai Technology LC","url":"https://tentaitech.com/","logo":"https://tentaitech.com/icon-512.png","email":"shykem.middleton@tentaitech.com","foundingDate":"2023"}
+      {"@type":"Organization","@id":"https://tentaitech.com/#org","name":"Tentai Technology","legalName":"Tentai Technology LC","url":"https://tentaitech.com/","logo":"https://tentaitech.com/icon-512.png","email":"shykem.middleton@tentaitech.com","foundingDate":"2023",
+       "address":{"@type":"PostalAddress","addressLocality":"Enid","addressRegion":"OK","addressCountry":"US"}}
     ]}
     </script>
-    
-    <!-- Theme -->
-    <meta name="theme-color" content="#B8963F">
-    
-    <!-- Favicon — real files (Google ignores data: URIs in search results) -->
+
+    <meta name="theme-color" content="#000000">
     <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/icon-48.png" type="image/png" sizes="48x48">
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
     <link rel="apple-touch-icon" href="/icon-180.png">
-    
-    <!-- Fonts -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
-    <!-- Analytics Configuration -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
     <script>
         // Cloudflare Web Analytics token for tentaitech.com
         window.ANALYTICS_TOKEN = '973c49d3079048ac8a2b322fbd266bab';
     </script>
     <script src="/landing/analytics.js" defer></script>
-    
-    <link rel="stylesheet" href="/landing/landing.css?v=20260806about">
+
+    <link rel="stylesheet" href="/landing/site.css?v=20261104">
 </head>
 <body>
-    <!-- Hero Section -->
-    <div class="hero">
-        <!-- Vi's portrait — the hero's atmosphere (owner pick C, presence lab 2026-07-30).
-             Kept 2026-10-27 when the hero stopped selling her (owner: customers
-             make their own AI now); the copy below says she is Tentai's own.
-             AVIF rungs for modern browsers, JPEG fallback; sized to the viewport so
-             4K never upscales and phones never over-download. -->
-        <div id="heroPortrait" aria-hidden="true">
-            <picture>
-                <!-- ART DIRECTION, not just resolution. The landscape master is
-                     1.784 and the hero's aspect ranges ~0.36 (phone) to ~4.2 (4K):
-                     no single crop serves both. Must come FIRST: <source> is
-                     first-match-wins.
+<a class="skip" href="#main">Skip to content</a>
 
-                     This is a NATIVE 3:4 render (Midjourney v8.2, omni-reference
-                     off the landscape master, job 027b5061-70d8-46c1-8117-
-                     02b2f133e15d), not a crop. It replaced an ffmpeg cut of the
-                     landscape file, and the difference that matters is composition,
-                     not pixels: in the master her chin sits at 92% of frame with
-                     almost nothing beneath it, so any window that reached her chin
-                     hit the edge. Here the chin is ~75% with shoulders and jacket
-                     filling the rest, which is what gives a crop somewhere to go.
-                     Box aspect in landing.css is matched to 3:4, so cover crops
-                     ~nothing. -->
-                <source media="(max-aspect-ratio: 1/1)" type="image/avif"
-                        srcset="/assets/vi-tall-480.avif 480w, /assets/vi-tall-696.avif 696w, /assets/vi-tall-928.avif 928w"
-                        sizes="100vw">
-                <source media="(max-aspect-ratio: 1/1)"
-                        srcset="/assets/vi-tall-480.jpg 480w, /assets/vi-tall-696.jpg 696w, /assets/vi-tall-928.jpg 928w"
-                        sizes="100vw">
-                <source type="image/avif"
-                        srcset="/assets/vi-portrait-960.avif 960w, /assets/vi-portrait-1440.avif 1440w, /assets/vi-portrait-1920.avif 1920w, /assets/vi-portrait-2560.avif 2560w"
-                        sizes="100vw">
-                <img src="/assets/vi-portrait.jpg"
-                     srcset="/assets/vi-portrait-960.jpg 960w, /assets/vi-portrait-1440.jpg 1440w, /assets/vi-portrait.jpg 1800w, /assets/vi-portrait-1920.jpg 1920w, /assets/vi-portrait-2560.jpg 2560w"
-                     sizes="100vw" alt="" fetchpriority="high">
-            </picture>
-        </div>
+<!-- Shared marks. The emblem is the approved four-triangle cross (brand card:
+     tentai_avatar_1000.png), redrawn as strokes with a metal-gold gradient. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="au-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="32" y2="32">
+      <stop offset="0" stop-color="#8C6D1F"/><stop offset=".18" stop-color="#E9CF7A"/><stop offset=".3" stop-color="#FFF4C9"/>
+      <stop offset=".46" stop-color="#D7B24A"/><stop offset=".62" stop-color="#A9842C"/><stop offset=".8" stop-color="#F3DC8E"/><stop offset="1" stop-color="#B8933A"/>
+    </linearGradient>
+  </defs>
+  <symbol id="em" viewBox="-1.5 -1.5 35 35"><g fill="none" stroke="url(#au-g)" stroke-width="1.6" stroke-linejoin="miter"><path d="M9.96 .6 L.6 9.96 L10.17 10.17 Z"/><path d="M22.04 .6 L21.83 10.17 L31.4 9.96 Z"/><path d="M10.17 21.83 L.6 22.04 L9.96 31.4 Z"/><path d="M21.83 21.83 L22.04 31.4 L31.4 22.04 Z"/><path d="M16 0 V32 M0 16 H32"/></g></symbol>
+  <symbol id="ic-ai" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/></g></symbol>
+  <symbol id="ic-sw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="1.5"/><path d="M2.5 8.5h19M9 13l-2 2 2 2M15 13l2 2-2 2"/></g></symbol>
+  <symbol id="ic-hw" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="11" rx="1"/><path d="M1.5 19.5h21"/></g></symbol>
+  <symbol id="ic-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-send" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
 
-        <nav class="navbar">
-            <div class="nav-content">
-                <div class="brand">
-                    <div class="logo">
-                        <svg viewBox="0 0 64 64" width="40" height="40">
-                            <defs>
-                                <radialGradient id="logoGrad" cx="50%" cy="35%" r="65%">
-                                    <stop offset="0%" stop-color="#D4B876"/>
-                                    <stop offset="60%" stop-color="#D4B876"/>
-                                    <stop offset="100%" stop-color="#B8963F"/>
-                                </radialGradient>
-                            </defs>
-                            <circle cx="32" cy="32" r="28" fill="url(#logoGrad)" opacity="0.9"/>
-                            <circle cx="32" cy="32" r="18" fill="url(#logoGrad)"/>
-                        </svg>
-                    </div>
-                    <div class="brand-text">
-                        <span class="brand-name">Tentai Technology</span>
-                        <span class="brand-tagline">AI &middot; Software &middot; Hardware</span>
-                    </div>
-                </div>
-                <div class="nav-links">
-                    <!-- "Chat" removed 2026-08-05 (owner): the front desk is always
-                         reachable from the hero CTA and the floating trigger, so a nav
-                         tab for it was a third door to the same room. -->
-                    <a href="#services">Services</a>
-                    <a href="/hardware">Hardware</a>
-                    <!-- Was "Get Vi" -> chat.tentaitech.com until 2026-10-27: Vi is
-                         Tentai's own AI, and customers make their own. Points at
-                         /beta because sign-up is approval-only. -->
-                    <a href="/beta">Make your AI</a>
-                    <a href="/about">About</a>
-                </div>
-            </div>
-        </nav>
-
-        <div class="hero-content">
-            <div class="hero-badge">
-                <span class="badge-dot"></span>
-                Tentai Technology · AI, Software &amp; Hardware
-            </div>
-
-            <h1 class="hero-title">
-                <span class="title-main">An AI that's actually <em>yours.</em></span>
-                <span class="title-sub">You name it. You decide who it is. It remembers you.</span>
-            </h1>
-
-            <p class="hero-description">
-                The character you give it is saved to your account, so our updates don't rewrite it.
-                <strong>Vi</strong>, pictured, is ours. Yours is whoever you make it.
-            </p>
-
-            <div class="hero-cta">
-                <a href="/beta" class="btn btn-primary">Make your AI</a>
-                <button type="button" data-open-frontdesk class="hero-textlink">Or talk to Vi <span aria-hidden="true">&rarr;</span></button>
-            </div>
-
-            <div class="hero-stats">
-                <div class="stat">
-                    <div class="stat-number">∞</div>
-                    <div class="stat-label">Continuity across surfaces</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">1</div>
-                    <div class="stat-label">Identity, many places</div>
-                </div>
-                <div class="stat">
-                    <div class="stat-number">0</div>
-                    <div class="stat-label">Tracking, ads, harvesting</div>
-                </div>
-            </div>
-        </div>
-
-
-        <div class="scroll-indicator">
-            <div class="scroll-line"></div>
-            <span>Scroll to explore</span>
-        </div>
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a href="/" class="brand" aria-label="Tentai Technology, home"><svg class="emb" aria-hidden="true"><use href="#em"/></svg><span class="aut">Tentai Technology</span></a>
+    <div class="nav-links">
+      <a href="#ai">AI</a>
+      <a href="#software">Software</a>
+      <a href="/hardware">Hardware</a>
+      <a href="/about">About</a>
+      <button type="button" class="pillbtn ring" data-contact="start a project">Start a project</button>
     </div>
+    <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+      <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="#ai">AI</a>
+    <a href="#software">Software</a>
+    <a href="/hardware">Hardware</a>
+    <a href="/about">About</a>
+    <button type="button" class="btn btn-primary ring" data-contact="start a project">Start a project</button>
+  </div>
+</nav>
 
+<main id="main">
 
-    <!-- Pause -->
-    <section class="section pause-section">
-        <div class="container">
-            <p class="pause-line">Build what <em>should</em> exist.</p>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="section services-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Work with Tentai</span>
-                <h2 class="section-title">Services</h2>
-                <p class="section-subtitle">Beyond your own AI, here's what we build for your business.</p>
-            </div>
-
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="service-index">01</div>
-                    <h3>Website Design &amp; Development</h3>
-                    <p>Fast, modern, hand-built sites — the one you're on right now included. No page-builder bloat, no monthly platform rent. Booking forms, galleries, mobile-first, and yours to keep.</p>
-                    <div class="project-tags">
-                        <span>Custom Design</span>
-                        <span>Mobile-First</span>
-                        <span>SEO-Ready</span>
-                    </div>
-                    <a href="https://www.dripcleanhq.com" target="_blank" rel="noopener" class="btn btn-small">See a live build →</a>
-                </div>
-
-                <div class="project-card">
-                    <div class="service-index">02</div>
-                    <h3>Booking &amp; Scheduling Automation</h3>
-                    <p>Turn "text me to book" into a real system: online booking, automatic reminders, and no double-bookings. Your customers self-serve — you stop playing phone tag.</p>
-                    <div class="project-tags">
-                        <span>Online Booking</span>
-                        <span>Reminders</span>
-                        <span>No Double-Booking</span>
-                    </div>
-                    <button type="button" data-contact="booking automation" class="btn btn-small">Automate my bookings →</button>
-                </div>
-
-                <div class="project-card">
-                    <div class="service-index">03</div>
-                    <h3>AI Integration</h3>
-                    <p>Add a real assistant to your product or workflow — the same technology our own AI runs on, tuned to your business. Answer customers, draft content, and handle the busywork.</p>
-                    <div class="project-tags">
-                        <span>Custom AI</span>
-                        <span>Chat &amp; Automation</span>
-                        <span>Your Data</span>
-                    </div>
-                    <button type="button" data-contact="AI integration" class="btn btn-small">Add AI to my business →</button>
-                </div>
-            </div>
-
-            <div class="about-cta" style="margin-top:3rem; text-align:center;">
-                <button type="button" data-contact="start a project" class="btn btn-primary">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                        <polyline points="22,6 12,13 2,6"/>
-                    </svg>
-                    Start a project
-                </button>
-                <p style="margin-top:1rem; opacity:0.65; font-size:0.95rem;">
-                    Every project starts with a quick, no-pressure conversation &mdash;
-                    <a href="mailto:shykem.middleton@tentaitech.com" style="color:#D4B876;">shykem.middleton@tentaitech.com</a>
-                </p>
-                <p style="opacity:0.65; font-size:0.95rem;">
-                    Need the hardware too? <a href="/hardware" style="color:#D4B876;">Hardware &amp; IT procurement, US &amp; worldwide &rarr;</a>
-                    &middot; <a href="/order" style="color:#D4B876;">Place an order &rarr;</a>
-                </p>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Client proof — owner pick F (proof lab), shipped 2026-08-05.
-         ⚠ EVERY QUOTE HERE IS VERBATIM FROM A PUBLIC GOOGLE REVIEW. The lab
-         sheet carried invented placeholder quotes behind a `draft — real quote
-         pending` tag; those were never true and are not used. If a quote is ever
-         edited here, it stops being a testimonial and becomes copy written in a
-         client's name. Trim with an ellipsis, never reword.
-         Michael's company is deliberately unnamed: he did not name it in his
-         review, so naming it here would be us volunteering a client's business
-         rather than echoing what he chose to make public. Dayleon did name his. -->
-    <section id="proof" class="section proof-section">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-eyebrow">Client work</p>
-                <h2 class="section-title">Proof, not promises</h2>
-                <p class="section-lede">Real builds, real owners, live right now.</p>
-            </div>
-            <div class="proof-body">
-                <div class="pf-bar">
-                    <span><strong>2</strong> paying clients</span>
-                    <span><strong>2</strong> builds in production</span>
-                    <span>est. <strong>2023</strong></span>
-                    <span><strong>100%</strong> client code ownership</span>
-                </div>
-                <div class="pf-barquote">
-                    <blockquote>&ldquo;He built the booking website for Drip Clean Mobile Detailing
-                        and later updated it so nearly everything runs automatically. Now all I have
-                        to do is accept or decline appointments. He made the entire process smooth,
-                        simple, and very affordable.&rdquo;</blockquote>
-                    <p class="pf-attr">Dayleon Blanton · Drip Clean Mobile Detailing ·
-                        <a href="https://www.dripcleanhq.com" target="_blank" rel="noopener">dripcleanhq.com</a>
-                    </p>
-                </div>
-                <div class="pf-barquote pf-barquote-second">
-                    <blockquote>&ldquo;They took the time to understand my vision and turned it into
-                        a polished, investor-ready package that gave me confidence moving forward.
-                        Communication was excellent throughout the entire process, and they were
-                        responsive to questions and revisions.&rdquo;</blockquote>
-                    <p class="pf-attr">Michael Middleton · business proposal package</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section id="features" class="section features-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">What Every Tentai Product Includes</h2>
-                <p class="section-subtitle">The standard behind everything we ship</p>
-            </div>
-
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
-                    <h3>Calm & Continuous</h3>
-                    <p>Built for sustained use, not novelty. Tentai tools stay quiet until you need them — then they remember exactly where you left off.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-                    <h3>Privacy First</h3>
-                    <p>No tracking, no ads, no harvested data. Your conversations, schedules, and state belong to you. We don't read them.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg></div>
-                    <h3>One Identity</h3>
-                    <p>Your AI is the same self everywhere — web and mobile. Same memory, same voice, same continuity. Not a fleet of clones, one presence.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-                    <h3>Open & Auditable</h3>
-                    <p>The engine is open to inspection on GitHub. Client projects ship with full code ownership — no black boxes, no lock-in.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
-                    <h3>Beautifully Built</h3>
-                    <p>Dark and light themes designed for comfort. Typography, spacing, and motion tuned for hours of use, not seconds of demo.</p>
-                </div>
-
-                <div class="feature-card">
-                    <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></svg></div>
-                    <h3>Local When It Can Be</h3>
-                    <p>Where data doesn't need the cloud, it stays on your device. Offline-first by default, online when it adds something real.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <!-- The About section that used to sit here was removed 2026-08-05 (owner pick).
-         It is NOT lost: docs/about.html carries the same copy plus the founder
-         block, and the nav About link now points there. Verified duplicate before
-         cutting — about.html lines ~171-203 hold the Shykem Middleton section. -->
-
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="logo">
-                        <svg viewBox="0 0 64 64" width="36" height="36">
-                            <defs>
-                                <radialGradient id="footerGrad" cx="50%" cy="35%" r="65%">
-                                    <stop offset="0%" stop-color="#D4B876"/>
-                                    <stop offset="60%" stop-color="#D4B876"/>
-                                    <stop offset="100%" stop-color="#B8963F"/>
-                                </radialGradient>
-                            </defs>
-                            <circle cx="32" cy="32" r="28" fill="url(#footerGrad)" opacity="0.9"/>
-                            <circle cx="32" cy="32" r="18" fill="url(#footerGrad)"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="footer-brand-name">Tentai Technology</div>
-                        <div class="footer-tagline">AI &middot; Software &middot; Hardware</div>
-                    </div>
-                </div>
-
-                <div class="footer-links">
-                    <div class="footer-column">
-                        <h4>Explore</h4>
-                        <button type="button" data-open-frontdesk>Chat with Vi</button>
-                        <a href="#services">Services</a>
-                        <a href="/hardware">Hardware &amp; IT</a>
-                        <a href="/beta">Make your AI</a>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Company</h4>
-                        <a href="/about">About</a>
-                        <a href="https://github.com/TheLinQuei">GitHub</a>
-                        <button type="button" data-contact="footer contact">Contact</button>
-                    </div>
-
-                    <div class="footer-column">
-                        <h4>Legal</h4>
-                        <a href="/privacy.html">Privacy Policy</a>
-                        <a href="/terms.html">Terms of Use</a>
-                        <a href="/license.html">License &amp; IP</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2023-2026 Tentai Technology LC / Shykem Middleton. All rights reserved.</p>
-                <p style="font-size:0.85rem; opacity:0.7; margin-top:0.5rem;">
-                    Tentai Technology, Vi, and Vigil are trademarks of Tentai Technology LC. All software, brand assets, and site content are proprietary. <strong>Not licensed for AI/ML training.</strong> See <a href="/license.html" style="color:#D4B876;">License</a> &middot; <a href="/terms.html" style="color:#D4B876;">Terms</a> &middot; <a href="/privacy.html" style="color:#D4B876;">Privacy</a>.
-                </p>
-                <p class="footer-version">Tentai Technology LC &middot; est. 2023 &middot; v1.0.0 &middot; us-central1</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- iOS Install Modal -->
-    <div id="iosModal" class="modal">
-        <div class="modal-overlay" onclick="closeIOSModal()"></div>
-        <div class="modal-content">
-            <button type="button" class="modal-close" onclick="closeIOSModal()">×</button>
-            <h2>Install on iPhone/iPad</h2>
-            <div class="ios-instructions">
-                <div class="ios-step">
-                    <div class="step-number">1</div>
-                    <p>Open this page in <strong>Safari</strong> (not Chrome)</p>
-                </div>
-                <div class="ios-step">
-                    <div class="step-number">2</div>
-                    <p>Tap the <strong>Share</strong> button 
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: middle;">
-                            <path d="M16 5l-1.42 1.42-1.59-1.59V16h-1.98V4.83L9.42 6.42 8 5l4-4 4 4zm4 5v11c0 1.1-.9 2-2 2H6c-1.11 0-2-.9-2-2V10c0-1.11.89-2 2-2h3v2H6v11h12V10h-3V8h3c1.1 0 2 .89 2 2z"/>
-                        </svg>
-                    </p>
-                </div>
-                <div class="ios-step">
-                    <div class="step-number">3</div>
-                    <p>Scroll down and tap <strong>"Add to Home Screen"</strong></p>
-                </div>
-                <div class="ios-step">
-                    <div class="step-number">4</div>
-                    <p>Tap <strong>"Add"</strong> in the top right</p>
-                </div>
-                <div class="ios-step success">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                    <p>It will appear on your home screen!</p>
-                </div>
-            </div>
-        </div>
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="glow glow-hero"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow ring"><span class="dot"></span><span class="aut">AI &middot; Software &middot; Hardware</span></span>
+      <h1>AI, software and hardware, <span class="hi">from one team.</span></h1>
+      <p class="sub">We build AI assistants and custom software for businesses, and supply the hardware they run on, across the US and worldwide.</p>
+      <div class="cta">
+        <button type="button" class="btn btn-primary ring" data-contact="start a project">Start a project</button>
+        <a href="/order" class="btn btn-ghost ring">Order hardware</a>
+      </div>
     </div>
+    <div class="stage">
+      <div class="glass ring">
+        <div class="gh">
+          <img src="/assets/vi-about-480.jpg" alt="" width="40" height="40">
+          <div><b>Vi</b><small><i aria-hidden="true"></i>Online &middot; Tentai's front desk</small></div>
+        </div>
+        <div aria-hidden="true">
+          <div class="m v">Hi, I'm Vi. What are you working on?</div>
+          <div class="m u">We need 20 laptops and a booking site.</div>
+          <div class="m v">We can do both on one quote. Where's it shipping?</div>
+        </div>
+        <button type="button" class="inp" data-open-frontdesk aria-label="Chat with Vi, Tentai's front desk">
+          <span>Message Vi&hellip;</span><span class="send" aria-hidden="true"><svg><use href="#ic-send"/></svg></span>
+        </button>
+      </div>
+      <div class="float f1 ring" aria-hidden="true"><span class="ic ring"><svg><use href="#ic-ok"/></svg></span><span>One quote<small>Laptops + booking site</small></span></div>
+      <div class="float f2 ring" aria-hidden="true"><span class="ic ring"><svg><use href="#ic-hw"/></svg></span><span>Ships US &amp; worldwide<small>Genuine, set up, delivered</small></span></div>
+    </div>
+  </div>
+</header>
 
-    <script src="/landing/landing.js?v=20260805proof"></script>
-    <script src="/landing/frontdesk-panel.js?v=20260805proof" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
-    <script src="/landing/contact-modal.js?v=20260805proof" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
+<!-- ═══ CREDENTIALS ═══ -->
+<section class="creds" aria-label="About the company">
+  <hr class="au-rule">
+  <div class="wrap">
+    <ul>
+      <li><b>Veteran-owned</b>U.S. Air Force</li>
+      <li><b>Black-owned</b>Founder-led</li>
+      <li><b>Since 2023</b>Tentai Technology LC</li>
+      <li><b>Enid, Oklahoma</b>United States</li>
+      <li><b>US &amp; worldwide</b>Export-screened</li>
+      <li><b>Yours to keep</b>Full code ownership</li>
+    </ul>
+  </div>
+  <hr class="au-rule">
+</section>
+
+<!-- ═══ THE THREE LINES ═══ (id="services" keeps old /#services links working) -->
+<section class="sec" id="services">
+  <div class="glow glow-left"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow ring"><span class="dot"></span><span class="aut">What we do</span></span>
+      <h2>Three lines. <span class="hi">One team.</span></h2>
+      <p class="lede">Start with any one. When you need the others, they come from the same people, on the same quote.</p>
+    </div>
+    <div class="cards">
+      <article class="card ring" id="ai">
+        <div class="card-top"><span class="ic ring"><svg><use href="#ic-ai"/></svg></span><span class="n aut">01</span></div>
+        <div class="tag">AI</div>
+        <h3>AI assistants &amp; automation</h3>
+        <p>Assistants for your website and your team, built on the same engine as Vi, our own AI. They answer customers, draft content and take the busywork off your plate.</p>
+        <ul class="ticks"><li>Customer and website assistants</li><li>Automation for the busywork</li><li>Make your own AI (closed beta)</li></ul>
+        <div class="acts"><button type="button" class="btn btn-ghost btn-sm ring" data-contact="AI integration">Add AI to my business</button><a href="/beta" class="tlink">Make your own AI <span aria-hidden="true">&rarr;</span></a></div>
+      </article>
+      <article class="card ring" id="software">
+        <div class="card-top"><span class="ic ring"><svg><use href="#ic-sw"/></svg></span><span class="n aut">02</span></div>
+        <div class="tag">Software</div>
+        <h3>Custom software &amp; websites</h3>
+        <p>Hand-built websites and booking systems: fast, mobile-first, no page-builder bloat and no monthly platform rent. You own the code.</p>
+        <ul class="ticks"><li>Websites, mobile-first and SEO-ready</li><li>Online booking, reminders, no double-bookings</li><li>AI built into the tools you use</li></ul>
+        <div class="acts"><button type="button" class="btn btn-ghost btn-sm ring" data-contact="start a project">Start a project</button><a href="https://www.dripcleanhq.com" target="_blank" rel="noopener" class="tlink">See a live build <span aria-hidden="true">&rarr;</span></a></div>
+      </article>
+      <article class="card ring" id="hardware">
+        <div class="card-top"><span class="ic ring"><svg><use href="#ic-hw"/></svg></span><span class="n aut">03</span></div>
+        <div class="tag">Hardware</div>
+        <h3>Hardware &amp; IT procurement</h3>
+        <p>Laptops, GPU workstations, servers and networking. One clear quote, genuine equipment from established distributors, delivered in the US or abroad.</p>
+        <ul class="ticks"><li>Laptops, desktops and monitors</li><li>AI workstations and servers</li><li>Networking and backup power</li></ul>
+        <div class="acts"><a href="/order" class="btn btn-ghost btn-sm ring">Place an order</a><a href="/hardware" class="tlink">Hardware &amp; IT <span aria-hidden="true">&rarr;</span></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ OUR OWN AI ═══ -->
+<section class="sec" id="vi">
+  <div class="glow glow-right"></div>
+  <div class="wrap own">
+    <figure>
+      <img src="/assets/vi-about-928.jpg" srcset="/assets/vi-about-480.jpg 480w, /assets/vi-about-928.jpg 928w" sizes="(max-width: 860px) 100vw, 420px" alt="Vi, Tentai's own AI" loading="lazy" width="928" height="1233">
+    </figure>
+    <div>
+      <span class="eyebrow ring"><span class="dot"></span><span class="aut">Our own AI</span></span>
+      <h2>Meet Vi. <span class="hi">She runs our front desk.</span></h2>
+      <p class="intro">Vi is the AI we build and run ourselves. She answers this site's front desk, and the same engine powers the assistants we build for clients.</p>
+      <div class="beta ring">
+        <b class="aut">Make an AI of your own</b>
+        <span>You name it, you decide who it is, and it remembers you. The character you give it is saved to your account, so our updates don't rewrite it. Closed beta, free while it runs.</span>
+      </div>
+      <div class="cta">
+        <a href="/beta" class="btn btn-primary ring">Join the beta</a>
+        <button type="button" class="tlink" data-open-frontdesk>Talk to Vi <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW WE WORK ═══ -->
+<section class="sec" id="how">
+  <div class="glow glow-left"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow ring"><span class="dot"></span><span class="aut">How we work</span></span>
+      <h2>Clear scope. One quote. <span class="hi">Then we deliver.</span></h2>
+    </div>
+    <div class="steps ring">
+      <div class="step"><span class="n aut">01 &middot; Talk</span><h3>Tell us the job</h3><p>What you need, or the problem you're solving. A short call or a message to Vi is enough to start.</p></div>
+      <div class="step"><span class="n aut">02 &middot; Quote</span><h3>Get one written quote</h3><p>Itemized, with the timeline. For hardware abroad, it says exactly who handles customs, duty and import tax.</p></div>
+      <div class="step"><span class="n aut">03 &middot; Build</span><h3>We build and source</h3><p>Software built to the agreed scope. Hardware bought new from established distributors, serial numbers on your invoice.</p></div>
+      <div class="step"><span class="n aut">04 &middot; Hand over</span><h3>It's yours</h3><p>The code, the accounts and the machines, set up and working. We stay on for support if you want us.</p></div>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><b>You own the code</b><span>No lock-in, no platform rent.</span></div>
+      <div class="pillar"><b>No grey-market hardware</b><span>Genuine equipment, recorded serials.</span></div>
+      <div class="pillar"><b>Straight answers</b><span>Warranty limits said up front.</span></div>
+      <div class="pillar"><b>Export-screened</b><span>Every international order is checked.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CLIENT WORK ═══
+     ⚠ The quote is VERBATIM from a public Google review. Trim with an ellipsis,
+     never reword. Michael Middleton's review is left out of this draft pending
+     the owner's call (same surname as the founder reads as a family review). -->
+<section class="sec" id="work">
+  <div class="glow glow-right"></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow ring"><span class="dot"></span><span class="aut">Client work</span></span>
+      <h2>In production <span class="hi">today.</span></h2>
+    </div>
+    <article class="case ring">
+      <div class="case-meta">
+        <span class="k aut">Case study</span>
+        <h3>Drip Clean Mobile Detailing</h3>
+        <dl>
+          <dt>Built</dt><dd>Booking website, then booking automation</dd>
+          <dt>Result</dt><dd>Customers book themselves; the owner accepts or declines</dd>
+          <dt>Live</dt><dd><a href="https://www.dripcleanhq.com" target="_blank" rel="noopener">dripcleanhq.com &rarr;</a></dd>
+        </dl>
+      </div>
+      <div class="case-q">
+        <div class="qm aut" aria-hidden="true">&ldquo;</div>
+        <blockquote>He built the booking website for Drip Clean Mobile Detailing and later updated it so nearly everything runs automatically. Now all I have to do is accept or decline appointments. He made the entire process smooth, simple, and very affordable.</blockquote>
+        <p class="attr"><b>Dayleon Blanton</b> &middot; Drip Clean Mobile Detailing &middot; Google review</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══ FOUNDER ═══ (locked bio: USAF Jul 2012 to Oct 2022, F-15 maintenance; AI-native builder) -->
+<section class="sec" id="founder" style="padding-top:0">
+  <div class="wrap">
+    <div class="founder ring">
+      <div class="mark ring"><svg class="emb" aria-hidden="true"><use href="#em"/></svg></div>
+      <div>
+        <span class="role aut">Founder</span>
+        <h3>Shykem Middleton</h3>
+        <p>Ten years in the U.S. Air Force maintaining F-15 fighter jets, then a builder of AI-native software. Tentai Technology is veteran-owned and Black-owned, and based in Enid, Oklahoma.</p>
+      </div>
+      <a href="/about" class="tlink">About Tentai <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL CTA ═══ -->
+<section class="final" id="contact">
+  <div class="glow glow-center"></div>
+  <div class="wrap">
+    <span class="eyebrow ring"><span class="dot"></span><span class="aut">Get started</span></span>
+    <h2>Tell us what you need.</h2>
+    <p class="lede">A software project, AI for your business, or hardware for your team. One message gets you a straight answer.</p>
+    <div class="cta">
+      <button type="button" class="btn btn-primary ring" data-contact="start a project">Start a project</button>
+      <button type="button" class="btn btn-ghost ring" data-contact="hardware quote" data-contact-hint="What do you need? List the items and quantities (or describe the job), where it's going (city and country), and when you need it.">Request a hardware quote</button>
+    </div>
+    <p class="mail">Or email <a href="mailto:shykem.middleton@tentaitech.com">shykem.middleton@tentaitech.com</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="/" class="brand" aria-label="Tentai Technology, home"><svg class="emb" aria-hidden="true"><use href="#em"/></svg><span class="aut">Tentai Technology</span></a>
+        <p>AI, software and hardware for businesses in the US and worldwide.</p>
+      </div>
+      <div class="foot-col"><h4 class="aut">AI</h4><button type="button" data-open-frontdesk>Talk to Vi</button><a href="/beta">Make your own AI</a><button type="button" data-contact="AI integration">AI for your business</button></div>
+      <div class="foot-col"><h4 class="aut">Software</h4><button type="button" data-contact="start a project">Websites</button><button type="button" data-contact="booking automation">Booking automation</button><a href="/#work">Client work</a></div>
+      <div class="foot-col"><h4 class="aut">Hardware</h4><a href="/hardware">Hardware &amp; IT</a><a href="/order">Place an order</a><button type="button" data-contact="hardware quote" data-contact-hint="What do you need? List the items and quantities (or describe the job), where it's going (city and country), and when you need it.">Request a quote</button></div>
+      <div class="foot-col"><h4 class="aut">Company</h4><a href="/about">About</a><button type="button" data-contact="footer contact">Contact</button><a href="https://github.com/TheLinQuei" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+    <div class="foot-bot">
+      <span>&copy; 2023&ndash;2026 Tentai Technology LC &middot; Enid, Oklahoma</span>
+      <span><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/license.html">License &amp; IP</a></span>
+      <span class="tm">Tentai Technology, Vi and Vigil are trademarks of Tentai Technology LC. Site content is not licensed for AI training.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/landing/site.js?v=20261104" defer></script>
+<script src="/landing/frontdesk-panel.js?v=20260805proof" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
+<script src="/landing/contact-modal.js?v=20260805proof" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
 </body>
 </html>
