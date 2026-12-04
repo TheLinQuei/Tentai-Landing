@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Start a Project · Tentai Technology</title>
+    <meta name="description" content="Tell Tentai Technology about your website or software project. A few minutes on your phone; we reply with a written quote before any work starts.">
+    <link rel="canonical" href="https://tentaitech.com/start">
+
+    <!-- IP / Copyright / AI training opt-out -->
+    <meta name="author" content="Shykem (Tentai Technology)">
+    <meta name="copyright" content="© 2026 Tentai Technology. All rights reserved.">
+    <meta name="rights" content="https://tentaitech.com/license.html">
+    <meta name="robots" content="noai, noimageai, noml">
+    <meta name="tdm-reservation" content="1">
+    <meta name="tdm-policy" content="https://tentaitech.com/license.html">
+
+    <!-- Open Graph (what a texted link previews as) -->
+    <meta property="og:title" content="Start a Project · Tentai Technology">
+    <meta property="og:description" content="Tell us about your website or software project. A few minutes; we reply with a written quote.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tentaitech.com/start">
+    <meta property="og:image" content="https://tentaitech.com/assets/og-image.png">
+
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="/icon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/icon-48.png" type="image/png" sizes="48x48">
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/icon-180.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Analytics Configuration -->
+    <script>
+        window.ANALYTICS_TOKEN = '973c49d3079048ac8a2b322fbd266bab';
+    </script>
+    <script src="/landing/analytics.js" defer></script>
+
+    <link rel="stylesheet" href="/landing/site.css?v=20261104face">
+    <link rel="stylesheet" href="/landing/order.css?v=20261104redesign">
+    <link rel="stylesheet" href="/landing/start.css?v=20261204">
+</head>
+<body>
+<a class="skip" href="#startForm">Skip to the form</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="au-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="32" y2="32">
+      <stop offset="0" stop-color="#8C6D1F"/><stop offset=".18" stop-color="#E9CF7A"/><stop offset=".3" stop-color="#FFF4C9"/>
+      <stop offset=".46" stop-color="#D7B24A"/><stop offset=".62" stop-color="#A9842C"/><stop offset=".8" stop-color="#F3DC8E"/><stop offset="1" stop-color="#B8933A"/>
+    </linearGradient>
+  </defs>
+  <symbol id="em" viewBox="-1.5 -1.5 35 35"><g fill="none" stroke="url(#au-g)" stroke-width="1.6" stroke-linejoin="miter"><path d="M9.96 .6 L.6 9.96 L10.17 10.17 Z"/><path d="M22.04 .6 L21.83 10.17 L31.4 9.96 Z"/><path d="M10.17 21.83 L.6 22.04 L9.96 31.4 Z"/><path d="M21.83 21.83 L22.04 31.4 L31.4 22.04 Z"/><path d="M16 0 V32 M0 16 H32"/></g></symbol>
+</svg>
+
+    <!-- Added 2026-12-04: the project intake, so a website (or other software)
+         lead can be quoted from one form. It is the page the owner's business
+         card and tap-to-share point to: /start?ref=card or /start?ref=tap, and
+         the ref rides in the lead's source so he can see where it came from.
+         Built on /order's pattern and look (order.css): the whole intake is
+         sent as ONE structured lead to vi-api's POST /frontdesk/lead (no
+         vi-api change), and if sending fails the visitor gets the text to
+         copy into an email. No prices anywhere on this page: the owner prices.
+         Behaviour is in /landing/start-form.js. -->
+
+    <nav class="nav" aria-label="Main">
+      <div class="wrap nav-in">
+        <a href="/" class="brand" aria-label="Tentai Technology, home"><svg class="emb" aria-hidden="true"><use href="#em"/></svg><span class="aut">Tentai Technology</span></a>
+        <div class="nav-links">
+          <a href="/#ai">AI</a>
+          <a href="/#software">Software</a>
+          <a href="/hardware">Hardware</a>
+          <a href="/about">About</a>
+          <a href="#startForm" class="pillbtn ring">Start a project</a>
+        </div>
+        <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav">
+          <svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="mnav" id="mnav">
+        <a href="/#ai">AI</a>
+        <a href="/#software">Software</a>
+        <a href="/hardware">Hardware</a>
+        <a href="/about">About</a>
+        <a href="#startForm" class="btn btn-primary ring">Start a project</a>
+      </div>
+    </nav>
+
+    <header class="page-head of-header">
+        <div class="glow glow-hero"></div>
+        <div class="wrap">
+            <span class="eyebrow ring"><span class="dot"></span><span class="aut">Start a project</span></span>
+            <h1>Tell us about your <span class="hi">project</span></h1>
+            <p class="lede">A few minutes, on your phone or computer. Answer what you can; a best guess is fine. We read every one and reply with <strong>a written quote before any work starts</strong>.</p>
+            <p class="of-legend"><span class="of-star" aria-hidden="true">&#9733;</span> = what the quote depends on. &nbsp;&middot;&nbsp; <a class="st-vcard" href="/shykem.vcf">Save my contact</a></p>
+        </div>
+    </header>
+
+    <main class="of-main" id="main">
+        <div class="wrap of-container">
+            <form id="startForm" class="of-form" novalidate autocomplete="on">
+
+                <!-- 1 · What you need -->
+                <section class="of-sec" aria-labelledby="st-h1">
+                    <h2 id="st-h1"><span class="of-n">1 &middot;</span> What you need <span class="of-star" aria-hidden="true">&#9733;</span></h2>
+                    <p class="of-why">Pick the closest one. You can explain below.</p>
+                    <fieldset class="st-fs">
+                        <legend class="st-sr">Type of project</legend>
+                        <div class="st-chips">
+                            <label class="st-chip"><input type="radio" name="kind" value="A new website" required><span>A new website</span></label>
+                            <label class="st-chip"><input type="radio" name="kind" value="Redo my current website"><span>Redo my current website</span></label>
+                            <label class="st-chip"><input type="radio" name="kind" value="Website with online booking"><span>Website with online booking</span></label>
+                            <label class="st-chip"><input type="radio" name="kind" value="Something else"><span>Something else</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="of-grid st-mt">
+                        <div class="of-field of-s6">
+                            <label for="st-about">What does your business do, and what should this do for you? <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                            <textarea id="st-about" name="about" rows="4" required maxlength="600" placeholder="e.g. I run a lawn care business in Enid. I want people to find me on Google, see my work and request a quote."></textarea>
+                        </div>
+                        <div class="of-field of-s3">
+                            <label for="st-business">Business name</label>
+                            <input id="st-business" name="business" type="text" maxlength="120" autocomplete="organization">
+                        </div>
+                        <div class="of-field of-s3">
+                            <label for="st-current">Current website, if you have one</label>
+                            <input id="st-current" name="current" type="text" maxlength="120" autocomplete="url" inputmode="url" placeholder="yourbusiness.com">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2 · The website (hidden for "Something else") -->
+                <section class="of-sec st-site" aria-labelledby="st-h2">
+                    <h2 id="st-h2"><span class="of-n">2 &middot;</span> The website</h2>
+                    <p class="of-why">What it has to do decides most of the price.</p>
+                    <div class="of-grid">
+                        <div class="of-field of-s6">
+                            <label for="st-goal">Its main job <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                            <select id="st-goal" name="goal" required>
+                                <option value="">Choose&hellip;</option>
+                                <option>Get calls and quote requests</option>
+                                <option>Take bookings or appointments</option>
+                                <option>Sell products online</option>
+                                <option>Show my work (portfolio)</option>
+                                <option>Share information (hours, menu, services)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <fieldset class="st-fs st-mt">
+                        <legend class="st-label">Pages and features you want <span class="st-hint">(tick all that apply)</span></legend>
+                        <div class="st-checks">
+                            <label><input type="checkbox" name="pages" value="Home"><span>Home</span></label>
+                            <label><input type="checkbox" name="pages" value="About"><span>About</span></label>
+                            <label><input type="checkbox" name="pages" value="Services"><span>Services</span></label>
+                            <label><input type="checkbox" name="pages" value="Prices or menu"><span>Prices or menu</span></label>
+                            <label><input type="checkbox" name="pages" value="Photo gallery"><span>Photo gallery</span></label>
+                            <label><input type="checkbox" name="pages" value="Reviews"><span>Reviews</span></label>
+                            <label><input type="checkbox" name="pages" value="Contact form"><span>Contact form</span></label>
+                            <label><input type="checkbox" name="pages" value="Online booking"><span>Online booking</span></label>
+                            <label><input type="checkbox" name="pages" value="Online store" id="st-store"><span>Online store / payments</span></label>
+                            <label><input type="checkbox" name="pages" value="Blog or news"><span>Blog or news</span></label>
+                            <label><input type="checkbox" name="pages" value="FAQ"><span>FAQ</span></label>
+                            <label><input type="checkbox" name="pages" value="Customer login"><span>Customer accounts / login</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="of-grid st-mt">
+                        <div class="of-field of-s2 of-half" id="st-products-f" hidden>
+                            <label for="st-products">About how many products?</label>
+                            <input id="st-products" name="products" type="text" maxlength="20" inputmode="numeric" autocomplete="off" disabled>
+                        </div>
+                        <div class="of-field of-s4">
+                            <label for="st-other">Anything else it needs?</label>
+                            <input id="st-other" name="other" type="text" maxlength="150" autocomplete="off" placeholder="e.g. Spanish version, a map, a quote calculator">
+                        </div>
+                        <div class="of-field of-s6">
+                            <label for="st-likes">Websites you like, and what you like about them</label>
+                            <textarea id="st-likes" name="likes" rows="2" maxlength="300" placeholder="Links are perfect. Competitors count."></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3 · What you already have (hidden for "Something else") -->
+                <section class="of-sec st-site" aria-labelledby="st-h3">
+                    <h2 id="st-h3"><span class="of-n">3 &middot;</span> What you already have</h2>
+                    <p class="of-why">Anything you don&rsquo;t have yet, we can make or set up.</p>
+                    <div class="of-grid">
+                        <div class="of-field of-s2 of-half">
+                            <label for="st-logo">Logo</label>
+                            <select id="st-logo" name="logo">
+                                <option value=""></option>
+                                <option>Yes, ready</option>
+                                <option>No, I need one</option>
+                                <option>Not sure</option>
+                            </select>
+                        </div>
+                        <div class="of-field of-s2 of-half">
+                            <label for="st-photos">Photos of your work</label>
+                            <select id="st-photos" name="photos">
+                                <option value=""></option>
+                                <option>Yes, plenty</option>
+                                <option>A few</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+                        <div class="of-field of-s2">
+                            <label for="st-words">Words for the pages</label>
+                            <select id="st-words" name="words">
+                                <option value=""></option>
+                                <option>Written and ready</option>
+                                <option>Rough notes</option>
+                                <option>I need help writing them</option>
+                            </select>
+                        </div>
+                        <div class="of-field of-s3">
+                            <label for="st-domain">Domain name (yourbusiness.com)</label>
+                            <select id="st-domain" name="domain">
+                                <option value=""></option>
+                                <option>I own one</option>
+                                <option>I need one</option>
+                                <option>Not sure</option>
+                            </select>
+                        </div>
+                        <div class="of-field of-s3">
+                            <label for="st-bizmail">Email at your domain (you@yourbusiness.com)</label>
+                            <select id="st-bizmail" name="bizmail">
+                                <option value=""></option>
+                                <option>I have it</option>
+                                <option>I want it</option>
+                                <option>Don&rsquo;t need it</option>
+                            </select>
+                        </div>
+                        <div class="of-field of-s6">
+                            <label for="st-upkeep">After it&rsquo;s live, who makes changes?</label>
+                            <select id="st-upkeep" name="upkeep">
+                                <option value=""></option>
+                                <option>I&rsquo;ll update it myself</option>
+                                <option>I&rsquo;d like you to handle updates</option>
+                                <option>Not sure yet</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="of-row2">
+                    <!-- 4 · Timing and budget -->
+                    <section class="of-sec" aria-labelledby="st-h4">
+                        <h2 id="st-h4"><span class="of-n">4 &middot;</span> Timing and budget</h2>
+                        <p class="of-why">Both are optional. A range is fine.</p>
+                        <div class="of-grid">
+                            <div class="of-field of-s6">
+                                <label for="st-when">When do you want it live?</label>
+                                <select id="st-when" name="when">
+                                    <option value=""></option>
+                                    <option>As soon as possible</option>
+                                    <option>Within a month</option>
+                                    <option>In 1 to 3 months</option>
+                                    <option>No set date</option>
+                                </select>
+                            </div>
+                            <div class="of-field of-s6">
+                                <label for="st-deadline">A hard date? (an opening, an event)</label>
+                                <input id="st-deadline" name="deadline" type="text" maxlength="80" autocomplete="off">
+                            </div>
+                            <div class="of-field of-s6">
+                                <label for="st-budget">Budget you have in mind</label>
+                                <input id="st-budget" name="budget" type="text" maxlength="80" autocomplete="off">
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 5 · Contact -->
+                    <section class="of-sec" aria-labelledby="st-h5">
+                        <h2 id="st-h5"><span class="of-n">5 &middot;</span> How we reach you <span class="of-star" aria-hidden="true">&#9733;</span></h2>
+                        <p class="of-why">Email or phone. One is enough.</p>
+                        <div class="of-grid">
+                            <div class="of-field of-s6">
+                                <label for="st-name">Your name <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                                <input id="st-name" name="name" type="text" required maxlength="120" autocomplete="name">
+                            </div>
+                            <div class="of-field of-s6">
+                                <label for="st-email">Email</label>
+                                <input id="st-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email">
+                            </div>
+                            <div class="of-field of-s3 of-half">
+                                <label for="st-phone">Phone</label>
+                                <input id="st-phone" name="phone" type="tel" maxlength="40" autocomplete="tel">
+                            </div>
+                            <div class="of-field of-s3 of-half">
+                                <label for="st-prefer">Best way</label>
+                                <select id="st-prefer" name="prefer">
+                                    <option value=""></option>
+                                    <option>Text</option>
+                                    <option>Call</option>
+                                    <option>Email</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- 6 · Anything else -->
+                <section class="of-sec" aria-labelledby="st-h6">
+                    <h2 id="st-h6"><span class="of-n">6 &middot;</span> Anything else</h2>
+                    <div class="of-grid st-mt">
+                        <div class="of-field of-s6">
+                            <label for="st-notes">Notes</label>
+                            <textarea id="st-notes" name="notes" rows="3" maxlength="600" aria-describedby="st-room"></textarea>
+                            <p class="of-room" id="st-room" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Honeypot: people never see it; bots fill it and the lead is dropped.
+                     Not named "company": autofill would put a real company name in it. -->
+                <div class="of-hp" aria-hidden="true">
+                    <label for="st-hp">Leave this empty</label>
+                    <input id="st-hp" name="tt_hp" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="of-send">
+                    <p class="of-err" id="st-err" role="alert" hidden></p>
+                    <button type="submit" class="btn btn-primary ring of-submit">Send</button>
+                    <p class="of-after">No cost and no commitment. You get a written quote before any work starts.</p>
+                    <div class="of-copy" id="st-copy" hidden>
+                        <p>Your answers, ready to paste into an email to <a href="mailto:shykem.middleton@tentaitech.com">shykem.middleton@tentaitech.com</a>:</p>
+                        <pre class="of-pre" id="st-copy-text"></pre>
+                        <button type="button" class="btn btn-ghost btn-sm ring" data-copy="st-copy-text">Copy</button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="of-done" id="st-done" hidden tabindex="-1">
+                <span class="eyebrow ring"><span class="dot"></span><span class="aut">Received</span></span>
+                <h2 class="of-done-title">Thank you. It&rsquo;s with us.</h2>
+                <p>We&rsquo;ll reach you at <strong id="st-done-contact"></strong> with a quote or a few questions.</p>
+                <p class="of-done-sub">Your copy of what you sent:</p>
+                <pre class="of-pre" id="st-done-text"></pre>
+                <button type="button" class="btn btn-ghost btn-sm ring" data-copy="st-done-text">Copy</button>
+            </div>
+
+            <p class="of-fine">
+                Tentai Technology LC &middot; Black- &amp; Veteran-owned &middot; Enid, Oklahoma<br>
+                Questions? <a href="mailto:shykem.middleton@tentaitech.com">shykem.middleton@tentaitech.com</a> &middot; <a href="/#work">See our client work</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- Footer (no "Talk to Vi" here: this page loads no front desk, see below) -->
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-top">
+          <div class="foot-brand">
+            <a href="/" class="brand" aria-label="Tentai Technology, home"><svg class="emb" aria-hidden="true"><use href="#em"/></svg><span class="aut">Tentai Technology</span></a>
+            <p>AI, software and hardware for businesses in the US and worldwide.</p>
+          </div>
+          <div class="foot-col"><h4 class="aut">AI</h4><a href="/#ai">AI for your business</a><a href="/beta">Make your own AI</a></div>
+          <div class="foot-col"><h4 class="aut">Software</h4><a href="/start">Websites</a><button type="button" data-contact="booking automation">Booking automation</button><a href="/#work">Client work</a></div>
+          <div class="foot-col"><h4 class="aut">Hardware</h4><a href="/hardware">Hardware &amp; IT</a><a href="/order">Place an order</a><button type="button" data-contact="hardware quote" data-contact-hint="What do you need? List the items and quantities (or describe the job), where it's going (city and country), and when you need it.">Request a quote</button></div>
+          <div class="foot-col"><h4 class="aut">Company</h4><a href="/about">About</a><button type="button" data-contact="footer contact">Contact</button><a href="https://github.com/TheLinQuei" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+        <div class="foot-bot">
+          <span>&copy; 2023&ndash;2026 Tentai Technology LC &middot; Enid, Oklahoma</span>
+          <span><a href="/privacy.html">Privacy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/license.html">License &amp; IP</a></span>
+          <span class="tm">Tentai Technology, Vi and Vigil are trademarks of Tentai Technology LC. Site content is not licensed for AI training.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- No frontdesk-panel.js here: it opens itself after 30 seconds, which
+         would land on top of someone half way through the form. -->
+    <script src="/landing/site.js?v=20261104" defer></script>
+    <script src="/landing/contact-modal.js?v=20261027hardware" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
+    <script src="/landing/start-form.js?v=20261204" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
+</body>
+</html>
