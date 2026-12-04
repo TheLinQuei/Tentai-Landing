@@ -58,6 +58,7 @@
     <script src="/landing/analytics.js" defer></script>
 
     <link rel="stylesheet" href="/landing/site.css?v=20261104face">
+    <link rel="stylesheet" href="/landing/faces.css?v=20261204">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -114,14 +115,19 @@
 <header class="hero hero-face">
   <div class="hero-photo" aria-hidden="true">
     <picture>
-      <source media="(max-aspect-ratio: 1/1)" type="image/avif"
-              srcset="/assets/vi-tall-480.avif 480w, /assets/vi-tall-696.avif 696w, /assets/vi-tall-928.avif 928w" sizes="100vw">
+      <!-- 2026-12-04: Vi's new look ("Vi official face", vi-persona). Same art
+           direction as before: brows ~26% / chin ~92% on the landscape master,
+           eyes ~46% on the tall one; the close-up sits in a black canvas with
+           feathered edges. WebP + JPG (this PC has no AVIF encoder; the old
+           AVIF files are the old face, so they are no longer referenced). -->
+      <source media="(max-aspect-ratio: 1/1)" type="image/webp"
+              srcset="/assets/vi-hero-tall-480.webp 480w, /assets/vi-hero-tall-696.webp 696w, /assets/vi-hero-tall-928.webp 928w" sizes="100vw">
       <source media="(max-aspect-ratio: 1/1)"
-              srcset="/assets/vi-tall-480.jpg 480w, /assets/vi-tall-696.jpg 696w, /assets/vi-tall-928.jpg 928w" sizes="100vw">
-      <source type="image/avif"
-              srcset="/assets/vi-portrait-960.avif 960w, /assets/vi-portrait-1440.avif 1440w, /assets/vi-portrait-1920.avif 1920w, /assets/vi-portrait-2560.avif 2560w" sizes="125vw">
-      <img src="/assets/vi-portrait.jpg"
-           srcset="/assets/vi-portrait-960.jpg 960w, /assets/vi-portrait-1440.jpg 1440w, /assets/vi-portrait.jpg 1800w, /assets/vi-portrait-1920.jpg 1920w, /assets/vi-portrait-2560.jpg 2560w"
+              srcset="/assets/vi-hero-tall-480.jpg 480w, /assets/vi-hero-tall-696.jpg 696w, /assets/vi-hero-tall-928.jpg 928w" sizes="100vw">
+      <source type="image/webp"
+              srcset="/assets/vi-hero-960.webp 960w, /assets/vi-hero-1406.webp 1406w, /assets/vi-hero-1920.webp 1920w" sizes="125vw">
+      <img src="/assets/vi-hero-1406.jpg"
+           srcset="/assets/vi-hero-960.jpg 960w, /assets/vi-hero-1406.jpg 1406w, /assets/vi-hero-1920.jpg 1920w"
            sizes="125vw" alt="" fetchpriority="high">
     </picture>
   </div>
@@ -198,7 +204,10 @@
   <div class="glow glow-right"></div>
   <div class="wrap own">
     <figure>
-      <img src="/assets/vi-about-928.jpg" srcset="/assets/vi-about-480.jpg 480w, /assets/vi-about-928.jpg 928w" sizes="(max-width: 860px) 100vw, 420px" alt="Vi, Tentai's own AI" loading="lazy" width="928" height="1233">
+      <picture>
+        <source type="image/webp" srcset="/assets/vi-desk-480.webp 480w, /assets/vi-desk-928.webp 928w" sizes="(max-width: 860px) 100vw, 420px">
+        <img src="/assets/vi-desk-928.jpg" srcset="/assets/vi-desk-480.jpg 480w, /assets/vi-desk-928.jpg 928w" sizes="(max-width: 860px) 100vw, 420px" alt="Vi, Tentai's own AI, at her desk" loading="lazy" width="928" height="1237">
+      </picture>
     </figure>
     <div>
       <span class="eyebrow ring"><span class="dot"></span><span class="aut">Our own AI</span></span>
@@ -273,7 +282,10 @@
 <section class="sec" id="founder" style="padding-top:0">
   <div class="wrap">
     <div class="founder ring">
-      <div class="mark ring"><svg class="emb" aria-hidden="true"><use href="#em"/></svg></div>
+      <picture class="face ring">
+        <source type="image/webp" srcset="/assets/shykem-avatar-192.webp">
+        <img src="/assets/shykem-avatar-192.jpg" alt="Shykem Middleton" width="192" height="192" loading="lazy">
+      </picture>
       <div>
         <span class="role aut">Founder</span>
         <h3>Shykem Middleton</h3>
