@@ -1,8 +1,13 @@
-// Tentai project intake (/start), 2026-12-04. The page the owner's business
-// card and tap-to-share point to. Built on /order's pattern (order-form.js):
-// the whole intake goes as ONE lead to vi-api's POST /frontdesk/lead, so it
-// lands in Postgres and on the owner's email lane with no vi-api change. The
-// intake rides in `note` as structured text the owner can quote from.
+// Tentai project intake (/start), 2026-12-04. The intake for everything Tentai
+// sells, and the page the owner's business card and tap-to-share point to.
+// The first question is what they need (any mix); each pick shows only its
+// own short section (<section data-for="key">), so nobody wades through
+// questions about things they did not ask for.
+//
+// Built on /order's pattern (order-form.js): the whole intake goes as ONE
+// lead to vi-api's POST /frontdesk/lead, so it lands in Postgres and on the
+// owner's email lane with no vi-api change. It rides in `note` as structured
+// text the owner can quote from.
 //
 // What the endpoint does with it (read from vi-api routes/frontdesk.ts):
 // · `note` is cut at 2,000 characters, silently, so the page counts the whole
@@ -14,6 +19,9 @@
 // · A filled `company` field is the honeypot: the lead is dropped and the
 //   reply still says ok. The visible input is named tt_hp, because autofill
 //   puts a real company name into a field called "company".
+//
+// URL options: ?ref=card|tap|... (where the visitor came from) and
+// ?need=website,booking,ai,software,hardware (opens with those picked).
 (() => {
     const script = document.currentScript;
     if (!script) return;
@@ -28,11 +36,19 @@
         const d = String(v || '').replace(/\D/g, '');
         return d.length === 10 || (d.length === 11 && d.startsWith('1'));
     };
+    // The picks, in the order the owner reads them, with the words the lead uses.
+    const NEEDS = {
+        website: 'Website',
+        booking: 'Online booking',
+        ai: 'AI for the business',
+        software: 'Custom software',
+        hardware: 'Hardware & IT',
+        unsure: 'Not sure yet',
+    };
 
-    // Where the visitor came from: /start?ref=card, /start?ref=tap. Letters,
-    // digits and dashes only, so it can never put anything odd in the source.
-    const ref = (new URLSearchParams(location.search).get('ref') || '')
-        .toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
+    const params = new URLSearchParams(location.search);
+    // Letters, digits and dashes only, so it can never put anything odd in the source.
+    const ref = (params.get('ref') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
     const SOURCE = `tentaitech.com · start${ref ? ` · ref=${ref}` : ''}`;
 
     const form = document.getElementById('startForm');
@@ -41,78 +57,101 @@
     const copyBox = document.getElementById('st-copy');
     const room = document.getElementById('st-room');
     const submitBtn = form.querySelector('.of-submit');
-    const siteSecs = [...form.querySelectorAll('.st-site')];
+    const needBoxes = [...form.querySelectorAll('input[name="need"]')];
+    const sections = [...form.querySelectorAll('section[data-for]')];
     const store = document.getElementById('st-store');
-    const productsField = document.getElementById('st-products-f');
+    const productsRow = document.getElementById('st-products-f');
 
     const one = v => String(v ?? '').replace(/\s+/g, ' ').trim();
     const val = name => one(form.elements[name]?.value);
     const multi = name => String(form.elements[name]?.value ?? '').replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim();
-    const kind = () => form.querySelector('input[name="kind"]:checked')?.value || '';
-    const isSite = () => kind() !== 'Something else';
+    const ticked = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)].map(c => c.value);
+    const picked = () => new Set(ticked('need'));
 
-    // ── "Something else" hides the two website sections. Disabled fields are
-    // not required and are left out of the lead.
-    const syncKind = () => {
-        const site = isSite();
-        siteSecs.forEach(sec => {
-            sec.hidden = !site;
+    // ── Show only the sections for what was picked. Fields in a hidden
+    // section are disabled: not required, and left out of the lead.
+    const sync = () => {
+        const need = picked();
+        sections.forEach(sec => {
+            const on = need.has(sec.dataset.for);
+            sec.hidden = !on;
             sec.querySelectorAll('input, select, textarea').forEach(c => {
-                if (c.name === 'products') return; // follows the store box below
-                c.disabled = !site;
+                if (c.name !== 'products') c.disabled = !on; // products follows the store box
             });
         });
-        syncStore();
+        const storeOn = need.has('website') && store.checked;
+        productsRow.hidden = !storeOn;
+        form.elements.products.disabled = !storeOn;
     };
-    // ── The product count only shows when "Online store" is ticked.
-    const syncStore = () => {
-        const on = isSite() && store.checked;
-        productsField.hidden = !on;
-        form.elements.products.disabled = !on;
-    };
-    form.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener('change', syncKind));
-    store.addEventListener('change', syncStore);
-    syncKind();
+    needBoxes.forEach(b => b.addEventListener('change', sync));
+    store.addEventListener('change', sync);
+
+    // ?need=hardware,ai opens with those picked (links from the rest of the site).
+    (params.get('need') || '').toLowerCase().split(',').map(s => s.trim()).forEach(k => {
+        const box = needBoxes.find(b => b.value === k);
+        if (box) box.checked = true;
+    });
+    sync();
 
     // ── The intake as text ──
     function buildNote() {
+        const need = picked();
         const L = [];
         const add = (label, v) => { v = one(v); if (v) L.push(`${label}: ${v}`); };
-        const join = (sep, ...parts) => parts.filter(Boolean).join(sep);
+        const list = name => ticked(name).join(', ');
+        const head = Object.keys(NEEDS).filter(k => need.has(k)).map(k => NEEDS[k]).join(' + ');
 
-        // The project type is in the first line, so every alert shows it at once.
-        L.push(`PROJECT INTAKE · ${kind() || 'type not chosen'} · tentaitech.com/start${ref ? ` (ref=${ref})` : ''}`);
+        // What they need is in the first line, so every alert shows it at once.
+        L.push(`PROJECT INTAKE · ${head || 'nothing picked'} · tentaitech.com/start${ref ? ` (ref=${ref})` : ''}`);
 
-        L.push('', '1 WHAT THEY NEED');
-        add('Business', val('business'));
+        L.push('', 'BUSINESS');
+        add('Name', val('business'));
         add('Current site', val('current'));
         const about = multi('about');
         if (about) L.push(about);
 
-        if (isSite()) {
-            L.push('', '2 THE WEBSITE');
+        if (need.has('website')) {
+            L.push('', 'WEBSITE');
+            add('Type', val('web_new'));
             add('Main job', val('goal'));
-            const pages = [...form.querySelectorAll('input[name="pages"]:checked')].map(c => c.value);
-            add('Wants', join(', ', ...pages));
+            add('Wants', list('pages'));
             if (store.checked) add('Products', val('products') || 'count not given');
-            add('Also', val('other'));
-            add('Sites they like', multi('likes').replace(/\n+/g, ' · '));
-
-            const have = [
-                val('logo') && `Logo: ${val('logo')}`,
-                val('photos') && `Photos: ${val('photos')}`,
-                val('words') && `Words: ${val('words')}`,
-                val('domain') && `Domain: ${val('domain')}`,
-                val('bizmail') && `Domain email: ${val('bizmail')}`,
-                val('upkeep') && `Updates: ${val('upkeep')}`,
-            ].filter(Boolean);
-            if (have.length) L.push('', '3 WHAT THEY HAVE', ...have);
+            add('Has', list('have') || 'none ticked');
+            add('Changes after launch', val('upkeep'));
+            add('Likes', val('likes'));
+        }
+        if (need.has('booking')) {
+            L.push('', 'ONLINE BOOKING');
+            add('Books', val('book_what'));
+            add('Books now by', val('book_now'));
+            add('Who takes bookings', val('book_staff'));
+            add('Payment up front', val('book_pay'));
+        }
+        if (need.has('ai')) {
+            L.push('', 'AI');
+            add('Should', list('ai_do'));
+            add('Tools now', val('ai_tools'));
+        }
+        if (need.has('software')) {
+            L.push('', 'CUSTOM SOFTWARE');
+            const what = multi('sw_what');
+            if (what) L.push(what);
+            add('Used by', val('sw_who'));
+            add('Where', val('sw_where'));
+            add('Works with', val('sw_connect'));
+        }
+        if (need.has('hardware')) {
+            L.push('', 'HARDWARE & IT');
+            const what = multi('hw_what');
+            if (what) L.push(what);
+            add('Ships to', val('hw_where'));
+            add('Setup', val('hw_setup'));
         }
 
-        const when = [val('when') && `Live: ${val('when')}`, val('deadline') && `Hard date: ${val('deadline')}`, val('budget') && `Budget: ${val('budget')}`].filter(Boolean);
-        if (when.length) L.push('', '4 TIMING AND BUDGET', ...when);
+        const when = [val('when') && `When: ${val('when')}`, val('deadline') && `Hard date: ${val('deadline')}`, val('budget') && `Budget: ${val('budget')}`].filter(Boolean);
+        if (when.length) L.push('', 'TIMING AND BUDGET', ...when);
 
-        L.push('', '5 CONTACT');
+        L.push('', 'CONTACT');
         add('Name', val('name'));
         add('Email', val('email'));
         add('Phone', val('phone'));
@@ -120,7 +159,7 @@
 
         // Notes go last: an alert that gets cut loses the end of the notes.
         const notes = multi('notes');
-        if (notes) L.push('', '6 NOTES', notes);
+        if (notes) L.push('', 'NOTES', notes);
 
         return L.join('\n');
     }
@@ -139,6 +178,7 @@
     // ── Checks beyond the browser's own ──
     function setChecks() {
         form.querySelectorAll('input, select, textarea').forEach(el => el.setCustomValidity(''));
+        if (picked().size === 0) needBoxes[0].setCustomValidity('Pick at least one, or "Not sure yet".');
         const email = form.elements.email;
         const phone = form.elements.phone;
         const e = email.value.trim();

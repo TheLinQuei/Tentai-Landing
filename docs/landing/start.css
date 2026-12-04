@@ -1,7 +1,8 @@
 /* ═══════════════════════════════════════════════════════════════════════
    /start — the project intake. Rides on order.css (the site's form look);
-   this file only adds what /order has no use for: the project-type chips
-   and the feature tick boxes. Gold stays on budget: a picked chip.
+   this file only adds what /order has no use for: the "what you need"
+   chips, the tick boxes and the section numbering. Gold stays on budget:
+   a picked chip.
    ═══════════════════════════════════════════════════════════════════════ */
 
 .st-fs { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -28,6 +29,14 @@
 .st-hint { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text-faint); }
 
 .st-vcard { color: var(--gold-bright); }
+.st-aside { margin-top: 1rem; font-size: 0.88rem; color: var(--text-caption); }
+.st-aside a { color: var(--gold-bright); }
+
+/* Section numbers count only the sections on screen: a [hidden] section is
+   display:none (order.css), and those never increment a CSS counter. */
+.of-form { counter-reset: st; }
+.of-form .of-sec { counter-increment: st; }
+.of-form .of-n::before { content: counter(st) " \00B7"; }
 
 /* ── Project-type chips ───────────────────────────────────────────────── */
 .st-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
