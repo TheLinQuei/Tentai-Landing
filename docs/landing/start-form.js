@@ -21,7 +21,14 @@
 //   puts a real company name into a field called "company".
 //
 // URL options: ?ref=card|tap|... (where the visitor came from) and
-// ?need=website,booking,ai,software,hardware (opens with those picked).
+// ?need=website,booking,ai,software,hardware,unsure (opens with those picked).
+//
+// "Not sure yet" (owner: "how do we make some things mandatory if they don't
+// know") stands alone: picking it clears the services and the reverse. Its
+// section asks about the business, not the tech, so anyone can answer and
+// both questions are required. Each answer names the service it points to,
+// in the lead (PAINS). Every opened section has a Remove button, and a pick
+// shows a check mark: a link can arrive with picks already made.
 (() => {
     const script = document.currentScript;
     if (!script) return;
@@ -44,6 +51,16 @@
         software: 'Custom software',
         hardware: 'Hardware & IT',
         unsure: 'Not sure yet',
+    };
+    // "Not sure yet" answers: what the visitor ticked, and where it points.
+    const PAINS = {
+        findme: ["People can't find me online", 'website'],
+        booking: ['Booking and scheduling', 'online booking'],
+        questions: ['Answering the same questions', 'AI assistant'],
+        paperwork: ['Invoices, follow-ups, paperwork', 'automation or custom software'],
+        tracking: ['Keeping track of jobs or orders', 'custom software'],
+        equipment: ['Computers or equipment', 'hardware & IT'],
+        other: ['Something else', 'see their description'],
     };
 
     const params = new URLSearchParams(location.search);
@@ -83,13 +100,34 @@
         productsRow.hidden = !storeOn;
         form.elements.products.disabled = !storeOn;
     };
-    needBoxes.forEach(b => b.addEventListener('change', sync));
+    // "Not sure yet" and the services exclude each other.
+    needBoxes.forEach(b => b.addEventListener('change', () => {
+        if (b.checked) {
+            needBoxes.forEach(o => {
+                if (o !== b && (b.value === 'unsure' || o.value === 'unsure')) o.checked = false;
+            });
+        }
+        sync();
+    }));
     store.addEventListener('change', sync);
 
+    // Remove: unpick that service from its own section header.
+    form.querySelectorAll('.st-drop').forEach(btn => btn.addEventListener('click', () => {
+        const box = needBoxes.find(b => b.value === btn.dataset.drop);
+        if (!box) return;
+        box.checked = false;
+        sync();
+        showRoom();
+        box.focus({ preventScroll: true });
+        box.closest('.of-sec')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }));
+
     // ?need=hardware,ai opens with those picked (links from the rest of the site).
-    (params.get('need') || '').toLowerCase().split(',').map(s => s.trim()).forEach(k => {
+    const fromLink = (params.get('need') || '').toLowerCase().split(',').map(s => s.trim());
+    const linkUnsure = fromLink.includes('unsure') && fromLink.length === 1;
+    fromLink.forEach(k => {
         const box = needBoxes.find(b => b.value === k);
-        if (box) box.checked = true;
+        if (box && (k !== 'unsure' || linkUnsure)) box.checked = true;
     });
     sync();
 
@@ -109,6 +147,12 @@
         add('Current site', val('current'));
         const about = multi('about');
         if (about) L.push(about);
+
+        if (need.has('unsure')) {
+            L.push('', 'NOT SURE YET');
+            ticked('pain').forEach(k => { if (PAINS[k]) L.push(`- ${PAINS[k][0]} (→ ${PAINS[k][1]})`); });
+            add('Customers find them by', val('found'));
+        }
 
         if (need.has('website')) {
             L.push('', 'WEBSITE');
@@ -178,7 +222,11 @@
     // ── Checks beyond the browser's own ──
     function setChecks() {
         form.querySelectorAll('input, select, textarea').forEach(el => el.setCustomValidity(''));
-        if (picked().size === 0) needBoxes[0].setCustomValidity('Pick at least one, or "Not sure yet".');
+        const need = picked();
+        if (need.size === 0) needBoxes[0].setCustomValidity('Pick at least one, or "Not sure yet".');
+        if (need.has('unsure') && ticked('pain').length === 0) {
+            form.querySelector('input[name="pain"]').setCustomValidity('Tick at least one. "Something else" is fine.');
+        }
         const email = form.elements.email;
         const phone = form.elements.phone;
         const e = email.value.trim();

@@ -54,10 +54,17 @@
     transition: border-color 160ms var(--ease-lux), background 160ms var(--ease-lux), color 160ms var(--ease-lux);
 }
 .st-chip:hover span { border-color: rgba(255, 255, 255, 0.32); }
+/* A pick has to be unmistakable (owner hit a link that came with two
+   picks already made and didn't see them): a check mark, gold fill, gold edge. */
 .st-chip input:checked + span {
     color: var(--text-primary);
-    background: rgba(215, 178, 74, 0.12);
-    border-color: var(--line-gold-strong);
+    background: rgba(215, 178, 74, 0.2);
+    border-color: var(--gold);
+}
+.st-chip input:checked + span::before {
+    content: "\2713\00A0";
+    font-weight: 700;
+    color: var(--gold-bright);
 }
 .st-chip input:focus-visible + span { border-color: var(--rp-hi); box-shadow: 0 0 0 3px rgba(185, 153, 240, 0.2); }
 .of-tried .st-chips:has(input:invalid) span { border-color: #d47676; }
@@ -73,10 +80,31 @@
     font-size: 0.95rem;
     color: var(--text-lede);
 }
-.st-checks input { flex-shrink: 0; width: 1.15rem; height: 1.15rem; accent-color: var(--gold); }
+.st-checks input { flex-shrink: 0; width: 1.15rem; height: 1.15rem; accent-color: var(--gold); scroll-margin-top: 120px; }
+.st-checks-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.of-tried .st-checks:has(input:invalid) label { color: #e8a0a0; }
+
+/* ── Each opened section can be dropped from its own header ───────────── */
+.of-sec .of-sechead { align-items: baseline; }
+.st-drop {
+    flex-shrink: 0;
+    padding: 0.35rem 0.8rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    color: var(--text-caption);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: color 160ms var(--ease-lux), border-color 160ms var(--ease-lux);
+}
+.st-drop::before { content: "\00D7\00A0"; }
+.st-drop:hover { color: var(--text-primary); border-color: rgba(255, 255, 255, 0.36); }
+.st-drop:focus-visible { outline: none; border-color: var(--rp-hi); box-shadow: 0 0 0 3px rgba(185, 153, 240, 0.2); }
 
 @media (max-width: 720px) {
     .st-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.8rem; }
+    .st-checks-2 { grid-template-columns: 1fr; }
     .st-chips { gap: 0.5rem; }
     .st-chip span { padding: 0.65rem 0.95rem; font-size: 0.92rem; }
 }

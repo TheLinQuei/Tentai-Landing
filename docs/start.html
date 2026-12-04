@@ -40,7 +40,7 @@
 
     <link rel="stylesheet" href="/landing/site.css?v=20261104face">
     <link rel="stylesheet" href="/landing/order.css?v=20261104redesign">
-    <link rel="stylesheet" href="/landing/start.css?v=20261204all">
+    <link rel="stylesheet" href="/landing/start.css?v=20261204b">
 </head>
 <body>
 <a class="skip" href="#startForm">Skip to the form</a>
@@ -109,7 +109,7 @@
                 <!-- What you need: any mix. Each pick shows its own section below. -->
                 <section class="of-sec" aria-labelledby="st-h-need">
                     <h2 id="st-h-need"><span class="of-n"></span> What can we help with? <span class="of-star" aria-hidden="true">&#9733;</span></h2>
-                    <p class="of-why">Pick everything that fits.</p>
+                    <p class="of-why">Pick everything that fits. Not sure? Pick &ldquo;Not sure yet&rdquo; and we&rsquo;ll ask about your business instead.</p>
                     <fieldset class="st-fs">
                         <legend class="st-sr">What you need</legend>
                         <div class="st-chips">
@@ -144,9 +144,43 @@
                     </div>
                 </section>
 
+                <!-- Not sure yet: questions about the business, not the tech, so
+                     anyone can answer them, and they can be required. Each
+                     answer points the owner at a service (start-form.js PAINS). -->
+                <section class="of-sec" data-for="unsure" aria-labelledby="st-h-unsure" hidden>
+                    <div class="of-sechead"><h2 id="st-h-unsure"><span class="of-n"></span> Where you could use help</h2><button type="button" class="st-drop" data-drop="unsure" aria-label="Remove these questions">Remove</button></div>
+                    <p class="of-why">No tech words needed. This tells us where to start.</p>
+                    <fieldset class="st-fs">
+                        <legend class="st-label">What&rsquo;s eating your time or costing you customers? <span class="of-star" aria-hidden="true">&#9733;</span> <span class="st-hint">(tick any)</span></legend>
+                        <div class="st-checks st-checks-2">
+                            <label><input type="checkbox" name="pain" value="findme"><span>People can&rsquo;t find me online</span></label>
+                            <label><input type="checkbox" name="pain" value="booking"><span>Booking and scheduling</span></label>
+                            <label><input type="checkbox" name="pain" value="questions"><span>Answering the same questions</span></label>
+                            <label><input type="checkbox" name="pain" value="paperwork"><span>Invoices, follow-ups, paperwork</span></label>
+                            <label><input type="checkbox" name="pain" value="tracking"><span>Keeping track of jobs or orders</span></label>
+                            <label><input type="checkbox" name="pain" value="equipment"><span>Computers or equipment</span></label>
+                            <label><input type="checkbox" name="pain" value="other"><span>Something else (tell us above)</span></label>
+                        </div>
+                    </fieldset>
+                    <div class="of-grid st-mt">
+                        <div class="of-field of-s6">
+                            <label for="st-found">How do most customers find you now? <span class="of-star" aria-hidden="true">&#9733;</span></label>
+                            <select id="st-found" name="found" required>
+                                <option value="">Choose&hellip;</option>
+                                <option>Word of mouth</option>
+                                <option>Google search</option>
+                                <option>Social media</option>
+                                <option>Walk-ins or drive-bys</option>
+                                <option>Mostly repeat customers</option>
+                                <option>Not many find me yet</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
                 <!-- Website -->
                 <section class="of-sec" data-for="website" aria-labelledby="st-h-web" hidden>
-                    <h2 id="st-h-web"><span class="of-n"></span> Website</h2>
+                    <div class="of-sechead"><h2 id="st-h-web"><span class="of-n"></span> Website</h2><button type="button" class="st-drop" data-drop="website" aria-label="Remove the Website questions">Remove</button></div>
                     <p class="of-why">What it has to do decides most of the price.</p>
                     <div class="of-grid">
                         <div class="of-field of-s3 of-half">
@@ -165,6 +199,7 @@
                                 <option>Show my work</option>
                                 <option>Sell products online</option>
                                 <option>Share information (hours, menu, services)</option>
+                                <option>Not sure yet</option>
                             </select>
                         </div>
                     </div>
@@ -216,7 +251,7 @@
 
                 <!-- Online booking -->
                 <section class="of-sec" data-for="booking" aria-labelledby="st-h-book" hidden>
-                    <h2 id="st-h-book"><span class="of-n"></span> Online booking</h2>
+                    <div class="of-sechead"><h2 id="st-h-book"><span class="of-n"></span> Online booking</h2><button type="button" class="st-drop" data-drop="booking" aria-label="Remove the Online booking questions">Remove</button></div>
                     <p class="of-why">Customers book online; reminders go out for you.</p>
                     <div class="of-grid">
                         <div class="of-field of-s6">
@@ -259,7 +294,7 @@
 
                 <!-- AI for my business -->
                 <section class="of-sec" data-for="ai" aria-labelledby="st-h-ai" hidden>
-                    <h2 id="st-h-ai"><span class="of-n"></span> AI for your business</h2>
+                    <div class="of-sechead"><h2 id="st-h-ai"><span class="of-n"></span> AI for your business</h2><button type="button" class="st-drop" data-drop="ai" aria-label="Remove the AI questions">Remove</button></div>
                     <p class="of-why">An assistant for your customers or your team.</p>
                     <fieldset class="st-fs">
                         <legend class="st-label">What should it do? <span class="st-hint">(tick any)</span></legend>
@@ -281,7 +316,7 @@
 
                 <!-- Custom software or app -->
                 <section class="of-sec" data-for="software" aria-labelledby="st-h-sw" hidden>
-                    <h2 id="st-h-sw"><span class="of-n"></span> Custom software or app</h2>
+                    <div class="of-sechead"><h2 id="st-h-sw"><span class="of-n"></span> Custom software or app</h2><button type="button" class="st-drop" data-drop="software" aria-label="Remove the Custom software questions">Remove</button></div>
                     <p class="of-why">Built for how you work. You own the code.</p>
                     <div class="of-grid">
                         <div class="of-field of-s6">
@@ -317,7 +352,7 @@
 
                 <!-- Hardware & IT -->
                 <section class="of-sec" data-for="hardware" aria-labelledby="st-h-hw" hidden>
-                    <h2 id="st-h-hw"><span class="of-n"></span> Hardware &amp; IT</h2>
+                    <div class="of-sechead"><h2 id="st-h-hw"><span class="of-n"></span> Hardware &amp; IT</h2><button type="button" class="st-drop" data-drop="hardware" aria-label="Remove the Hardware questions">Remove</button></div>
                     <p class="of-why">Laptops, workstations, servers, networking and backup power.</p>
                     <div class="of-grid">
                         <div class="of-field of-s6">
@@ -470,6 +505,6 @@
          would land on top of someone half way through the form. -->
     <script src="/landing/site.js?v=20261104" defer></script>
     <script src="/landing/contact-modal.js?v=20261027hardware" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
-    <script src="/landing/start-form.js?v=20261204all" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
+    <script src="/landing/start-form.js?v=20261204b" data-api-base="https://vi-api-zr7hl3nzja-uc.a.run.app" data-api-key="vi_pub_tentai_vercel_8Hk3mN7pQ2wL9fR4" defer></script>
 </body>
 </html>
