@@ -129,11 +129,11 @@
             '<input name="name" type="text" placeholder="Name (optional)" maxlength="120">' +
             '<input name="email" type="email" placeholder="Email" maxlength="254">' +
             '<input name="phone" type="tel" placeholder="Phone" maxlength="40">' +
-            '<textarea name="note" rows="2" placeholder="What do you need? (optional)" maxlength="2000"></textarea>' +
+            '<textarea name="note" rows="2" placeholder="What’s it about? (optional)" maxlength="2000"></textarea>' +
             '<input name="company" class="vifd-hp" type="text" tabindex="-1" aria-hidden="true">' +
             '<button type="submit">Leave contact details</button>' +
             '</form>' +
-            '<p class="vifd-alt"><a href="https://chat.tentaitech.com" target="_blank" rel="noopener">Sign in at chat.tentaitech.com</a> · or email <a href="mailto:shykem.middleton@tentaitech.com">shykem.middleton@tentaitech.com</a></p>';
+            '<p class="vifd-alt">Or email <a href="mailto:shykem.middleton@tentaitech.com">shykem.middleton@tentaitech.com</a></p>';
         msgsEl.appendChild(gate);
         msgsEl.scrollTop = msgsEl.scrollHeight;
         const leadForm = gate.querySelector('form');
@@ -158,7 +158,7 @@
                     }),
                 });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                leadForm.outerHTML = '<p style="margin-top:.7rem">Received. Shykem will reach out personally.</p>';
+                leadForm.outerHTML = '<p style="margin-top:.7rem">Received. Shykem reads every message himself.</p>';
             } catch (_) {
                 btn.disabled = false; btn.textContent = 'Leave contact details';
                 if (!leadForm.querySelector('.vifd-err')) {
