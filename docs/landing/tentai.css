@@ -315,3 +315,9 @@ p { margin: 0; }
 .founder .col-title { font-size: clamp(15px, 1.5vw, 19px); letter-spacing: .32em; margin-bottom: 14px; }
 .approach .method { gap: 16px; font-size: 12.5px; letter-spacing: .2em; }
 .approach .method span { gap: 9px; }
+
+/* 2026-12-18: on wide screens the four method tags on Research wrapped, leaving "Iterate" alone on a second line. */
+@media (min-width: 1021px) {
+  .approach .text { max-width: 720px; padding-right: clamp(32px, 4vw, 72px); }
+  .approach .method { gap: 14px; letter-spacing: .16em; }
+}
