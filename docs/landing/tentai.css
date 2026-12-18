@@ -321,3 +321,11 @@ p { margin: 0; }
   .approach .text { max-width: 720px; padding-right: clamp(32px, 4vw, 72px); }
   .approach .method { gap: 14px; letter-spacing: .16em; }
 }
+
+/* 2026-12-18: phone fixes from Shykem's screenshots. */
+.nw { white-space: nowrap; }
+@media (max-width: 640px) {
+  /* Four method tags as a 2 x 2 block instead of three plus a lone "Iterate". */
+  .method { display: grid; grid-template-columns: repeat(2, max-content); justify-content: center; gap: 14px 30px; }
+  .approach .method { justify-content: start; }
+}
