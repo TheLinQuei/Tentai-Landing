@@ -91,7 +91,7 @@
         '<button type="button" class="vifd-close" aria-label="Close">×</button></div>' +
         '<div class="vifd-msgs"></div>' +
         '<form class="vifd-form" autocomplete="off">' +
-        '<input type="text" placeholder="Ask about services, pricing, or booking..." aria-label="Message the front desk">' +
+        '<input type="text" placeholder="Ask about Tentai, our research or Vi..." aria-label="Message the front desk">' +
         '<button type="submit">Send</button></form>' +
         '<p class="vifd-note"><button type="button" class="vifd-lead-link">Leave contact details →</button></p>';
     document.body.appendChild(bubble);
@@ -122,9 +122,9 @@
         gate.innerHTML =
             (reason === 'limit'
                 ? '<span class="vifd-gate-label">End of public preview</span>' +
-                  'Your demo session has concluded. To book a consultation or discuss integrating Tentai Tech’s services, please sign in or leave your contact details.'
+                  'That’s the end of the public preview. To keep talking, leave your details and Shykem will get back to you.'
                 : '<span class="vifd-gate-label">Leave your contact details</span>' +
-                  'To book a consultation or discuss integrating Tentai Tech’s services, leave your details and Shykem will reach out personally.') +
+                  'Leave your details and Shykem will get back to you.') +
             '<form autocomplete="off">' +
             '<input name="name" type="text" placeholder="Name (optional)" maxlength="120">' +
             '<input name="email" type="email" placeholder="Email" maxlength="254">' +
@@ -187,7 +187,7 @@
         panel.classList.add('open');
         if (!greeted) {
             greeted = true;
-            append('assistant', 'Tentai front desk — the public interface of Vi. Ask about services, timelines, or booking a consultation.');
+            append('assistant', 'Tentai front desk. This is Vi, Tentai’s AI. Ask about our research and projects, or how to reach Shykem.');
         }
         if (!inputEl.disabled) inputEl.focus();
     };

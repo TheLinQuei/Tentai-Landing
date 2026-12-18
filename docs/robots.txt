@@ -8,6 +8,9 @@ Allow: /
 Disallow: /privacy.html
 Disallow: /terms.html
 Disallow: /license.html
+Disallow: /privacy
+Disallow: /terms
+Disallow: /license
 
 # Block AI training crawlers — content is NOT licensed for ML training.
 User-agent: GPTBot
