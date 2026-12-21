@@ -91,7 +91,7 @@
         '<button type="button" class="vifd-close" aria-label="Close">×</button></div>' +
         '<div class="vifd-msgs"></div>' +
         '<form class="vifd-form" autocomplete="off">' +
-        '<input type="text" placeholder="Ask about Tentai, our research or Vi..." aria-label="Message the front desk">' +
+        '<input type="text" placeholder="Ask about Tentai, our research or Vi..." aria-label="Message the front desk" maxlength="2000">' +
         '<button type="submit">Send</button></form>' +
         '<p class="vifd-note"><button type="button" class="vifd-lead-link">Leave contact details →</button></p>';
     document.body.appendChild(bubble);
